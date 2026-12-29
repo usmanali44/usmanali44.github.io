@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 175">
+<defs>
+ <pattern id="grid" width="56" height="28" patternUnits="userSpaceOnUse"><path d="M0 14 28 0 56 14 28 28Z" fill="none" stroke="#8299ec" stroke-opacity=".28"/></pattern>
+ <g id="wing">
+ <path d="M0 0 76 38 76 100 0 62" fill="#7183da"/>
+ <path d="M76 38 132 10 132 72 76 100" fill="#4358ac"/>
+ <path d="M0 0 56 -28 132 10 76 38Z" fill="#c3d7ff"/>
+ <path d="M9 0 56 -23 123 10 76 33Z" fill="#93a9ff"/>
+ <path d="M12 17 64 43 M12 32 64 58 M12 47 64 73" stroke="#e5f6ff" stroke-width="8" stroke-dasharray="8 5"/>
+ <path d="M85 45 126 24 M85 60 126 39 M85 75 126 54" stroke="#91ede6" stroke-width="8" stroke-dasharray="6 5"/>
+ </g>
+ <g id="tree"><path d="M0 2V-19" stroke="#bdd9fe" stroke-width="3"/><path d="M-11 -13 0 -44 11 -13 0 -7" fill="#45dcc0"/><path d="M0 -44 11 -13 0 -7" fill="#1ea8a4"/></g>
+</defs>
+<path fill="url(#grid)" d="M0 0h460v175H0z"/>
+<path d="M45 127 165 67 340 154M90 158 372 17M377 160 415 141 275 71" stroke="#61e9cf" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+<g fill="#67f6db"><circle cx="45" cy="127" r="4"/><circle cx="372" cy="17" r="4"/><circle cx="415" cy="141" r="4"/></g>
+<path d="M88 89 251 8 408 86 244 168Z" fill="#263b81"/>
+<path d="M88 82 251 1 408 79 244 161Z" fill="#5066b1"/>
+<use href="#wing" transform="translate(139 43) scale(.9)"/><use href="#wing" transform="translate(325 42) scale(-.85 .85)"/>
+<path d="M191 65 255 33 319 65 255 97" fill="#e1edff"/>
+<path d="M191 65 255 97 255 149 191 117" fill="#96acff"/>
+<path d="M255 97 319 65V117L255 149" fill="#667cd3"/>
+<path d="M200 76v39m14-32v39m14-32v39m14-32v39" stroke="#e6edff" stroke-width="7"/>
+<path d="M265 99v39m14-46v39m14-46v39m14-46v39" stroke="#b4caff" stroke-width="7"/>
+<path d="M255 67V14" stroke="white" stroke-width="2"/><path d="M256 14q15 -10 36 0v19q-21 -10 -36 0" fill="#4ee6c2"/>
+<use href="#tree" x="131" y="92"/><use href="#tree" x="155" y="112"/><use href="#tree" x="343" y="95"/><use href="#tree" x="366" y="84"/>
+</svg>

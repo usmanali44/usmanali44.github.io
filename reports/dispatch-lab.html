@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dispatch Lab | Technical report</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to report</a>
+  <header class="site-header">
+    <div class="site-nav wrap">
+      <a class="wordmark" href="../index.html">Usman <span> / ABM</span></a>
+      <nav aria-label="Portfolio"><a href="../documentation.html#dispatch-lab">Assignment documentation</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap guide report">
+    <h1>Dispatch Lab technical report</h1>
+    <p>UNIVERSITY OF CENTRAL PUNJAB</p>
+<p>Faculty of IT and CS</p>
+<p>Smart Food Delivery Agent</p>
+<p>Dispatch LabA comparison of seven Python agent architectures</p>
+<img src="dispatch-lab/figure-1.webp" alt="Figure from the technical report" loading="lazy">
+<p>Course: Agent Based Modeling</p>
+<p>Assignment number: 1</p>
+<p>Group members and complete roll numbers: </p>
+<p>Usman</p>
+<p>Eisha Fatima</p>
+<p>Section: AG1</p>
+<p>Instructor: Zishan Hussain Chuhan</p>
+<h2>1 Purpose of the project</h2>
+<p>This project compares seven agents in the same food delivery environment. Each agent receives the same route and order information. It makes a decision using its own method. The program shows the selected route, the reasons, the estimated time, and the simulated delivery result.</p>
+<p>The program and web interface are written in Python. Streamlit provides the web interface. Pillow creates the diagrams and route images. The agents can also run directly from a Python terminal.</p>
+<p>The assignment lists seven agent types, so all seven are included. Each one is a separate single agent. They do not communicate with each other.</p>
+<h2>2 Delivery environment</h2>
+<p>An order has a deadline, pickup time, weather, urgency, and peak-hour condition. Each route has a distance, base travel time, traffic level, cost, rain delay, rain exposure, peak-hour delay, and open or closed status.</p>
+<div class="table-wrap"><table><tr><th scope="col"><p>Route</p></th><th scope="col"><p>Distance km</p></th><th scope="col"><p>Base min</p></th><th scope="col"><p>Cost Rs</p></th><th scope="col"><p>Rain min</p></th><th scope="col"><p>Exposure</p></th><th scope="col"><p>Peak min</p></th></tr><tr><td><p>A Market Street</p></td><td><p>4.0</p></td><td><p>12.0</p></td><td><p>80.0</p></td><td><p>9.0</p></td><td><p>0.9</p></td><td><p>6.0</p></td></tr><tr><td><p>B Canal Road</p></td><td><p>6.0</p></td><td><p>16.0</p></td><td><p>110.0</p></td><td><p>6.0</p></td><td><p>0.6</p></td><td><p>3.0</p></td></tr><tr><td><p>C Ring Road</p></td><td><p>8.0</p></td><td><p>26.0</p></td><td><p>95.0</p></td><td><p>2.0</p></td><td><p>0.15</p></td><td><p>1.0</p></td></tr></table></div>
+<p>Public estimate = pickup time + base travel time + traffic delay + rain delay when raining. Light traffic adds 0 minutes, moderate traffic adds 4, and heavy traffic adds 18. All three presets use a pickup time of 5 minutes.</p>
+<p>The delivery simulator adds a hidden route delay after the decision. For routes A, B, and C, these delays are 1, 2, and 0 minutes in clear weather, and 3, 8, and 1 minutes in rain. Peak-hour delays are also added when enabled. Training trips use a repeating variation of -1, 0, and +1 minute. The common comparison uses a variation of 0.</p>
+<p>These numbers are artificial examples. They are not real traffic measurements. Agents do not see the future result while choosing a route. The Learning Agent receives it as feedback after a training trip. All agents choosing the same route in one comparison receive the same outcome.</p>
+<h2>3 Agent implementations and diagrams</h2>
+<h3>3 1 Simple Reflex Agent</h3>
+<p>The agent uses the current traffic observation. If the nearest open route has heavy traffic and another route is not heavy, it selects the nearest such alternative. Otherwise it selects the nearest open route. It keeps no memory and does not compare utility scores.</p>
+<img src="dispatch-lab/figure-2.webp" alt="Simple Reflex Agent architecture" loading="lazy">
+<p>Figure 1  Simple Reflex Agent architecture</p>
+<p>Example: heavy traffic on A makes the rule choose B.</p>
+<h3>3 2 Model-Based Reflex Agent</h3>
+<p>The agent stores route information, weather, the current route, and order status. New observations update that state. A missing value keeps its previous reading. Traffic rules then use the remembered state. It also checks whether food must be picked up or delivery must be confirmed.</p>
+<img src="dispatch-lab/figure-3.webp" alt="Model-Based Reflex Agent architecture" loading="lazy">
+<p>Figure 2  Model-Based Reflex Agent architecture</p>
+<p>Example: after observing heavy traffic on A, the agent still remembers it when the next reading leaves traffic out.</p>
+<h3>3 3 Goal-Based Agent</h3>
+<p>The goal is to finish delivery within the deadline. The agent checks candidate plans in distance order. A plan contains pickup, travel, delivery, and confirmation. It accepts the first plan whose estimate meets the deadline. If no plan meets it, the agent reports the goal as infeasible and chooses the quickest estimated fallback.</p>
+<img src="dispatch-lab/figure-4.webp" alt="Goal-Based Agent architecture" loading="lazy">
+<p>Figure 3  Goal-Based Agent architecture</p>
+<p>A feasible estimate can still be late because the real outcome contains a hidden delay.</p>
+<h3>3 4 Utility-Based Agent</h3>
+<p>The agent scores open routes using time, distance, traffic, and cost. The weights are 45%, 15%, 20%, and 20%. Time, distance, and cost are divided by the largest corresponding value among open routes. Traffic delay is divided by 18. Utility is 100 times one minus this weighted penalty. The route with the highest score wins.</p>
+<img src="dispatch-lab/figure-5.webp" alt="Utility-Based Agent architecture" loading="lazy">
+<p>Figure 4  Utility-Based Agent architecture</p>
+<p>The weights describe a chosen preference. Scores compare routes within one scenario. They are not a guarantee that the deadline will be met.</p>
+<h3>3 5 Learning Agent</h3>
+<p>The agent learns the average difference between the public estimate and the completed delivery time. Its new prediction is the public estimate plus that average error. It chooses the route with the smallest learned prediction. Training tries every open route equally, so the agent has experience of alternatives.</p>
+<img src="dispatch-lab/figure-6.webp" alt="Learning Agent architecture" loading="lazy">
+<p>Figure 5  Learning Agent architecture</p>
+<p>Mean update: new mean = old mean + (new error - old mean) / number of observations. Route and weather context are part of the history key, so changed contexts do not share incompatible errors.</p>
+<h3>3 6 Hierarchical Agent</h3>
+<p>The agent divides delivery into five tasks: accept order, choose route, pick up food, deliver order, and confirm delivery. Each task has a required earlier step. It uses the smallest public estimate for the route-selection task. If no route is open, the process stops before pickup and delivery.</p>
+<img src="dispatch-lab/figure-7.webp" alt="Hierarchical Agent architecture" loading="lazy">
+<p>Figure 6  Hierarchical Agent architecture</p>
+<p>Task order makes the workflow clear. It does not by itself make the route estimate more accurate.</p>
+<h3>3 7 Contextual Agent</h3>
+<p>The agent collects weather, urgency, peak hour, and rain exposure. During rain it prefers roads with exposure at most 0.35 when such a road is open. An urgent order chooses the quickest remaining road. A standard order chooses the cheapest remaining road. Peak hour adds the route&#x27;s peak delay to its prediction.</p>
+<img src="dispatch-lab/figure-8.webp" alt="Contextual Agent architecture" loading="lazy">
+<p>Figure 7  Contextual Agent architecture</p>
+<p>Rain exposure is an example measure of disruption. This policy is a documented interpretation of the Contextual Agent in the assignment.</p>
+<h2>4 Common test cases and results</h2>
+<p>Each of the three required cases was tested with all seven agents. This gives 21 baseline runs. The Learning Agent starts with no previous experience in each baseline. Its trained results are shown separately. This makes the comparison clear.</p>
+<h3>Case 1 A clear run</h3>
+<p>Weather: clear. Order: standard. Deadline: 45 minutes. Traffic on A, B, and C: light, light, light. Peak hour is off.</p>
+<div class="table-wrap"><table><tr><th scope="col"><p>Agent</p></th><th scope="col"><p>Route</p></th><th scope="col"><p>Estimate min</p></th><th scope="col"><p>Delivery min</p></th><th scope="col"><p>Cost Rs</p></th><th scope="col"><p>Result</p></th></tr><tr><td><p>Simple Reflex</p></td><td><p>A</p></td><td><p>17.0</p></td><td><p>18.0</p></td><td><p>80.0</p></td><td><p>On time</p></td></tr><tr><td><p>Model-Based Reflex</p></td><td><p>A</p></td><td><p>17.0</p></td><td><p>18.0</p></td><td><p>80.0</p></td><td><p>On time</p></td></tr><tr><td><p>Goal-Based</p></td><td><p>A</p></td><td><p>17.0</p></td><td><p>18.0</p></td><td><p>80.0</p></td><td><p>On time</p></td></tr><tr><td><p>Utility-Based</p></td><td><p>A</p></td><td><p>17.0</p></td><td><p>18.0</p></td><td><p>80.0</p></td><td><p>On time</p></td></tr><tr><td><p>Learning</p></td><td><p>A</p></td><td><p>17.0</p></td><td><p>18.0</p></td><td><p>80.0</p></td><td><p>On time</p></td></tr><tr><td><p>Hierarchical</p></td><td><p>A</p></td><td><p>17.0</p></td><td><p>18.0</p></td><td><p>80.0</p></td><td><p>On time</p></td></tr><tr><td><p>Contextual</p></td><td><p>A</p></td><td><p>17.0</p></td><td><p>18.0</p></td><td><p>80.0</p></td><td><p>On time</p></td></tr></table></div>
+<h3>Case 2 The traffic detour</h3>
+<p>Weather: clear. Order: standard. Deadline: 40 minutes. Traffic on A, B, and C: heavy, moderate, light. Peak hour is off.</p>
+<div class="table-wrap"><table><tr><th scope="col"><p>Agent</p></th><th scope="col"><p>Route</p></th><th scope="col"><p>Estimate min</p></th><th scope="col"><p>Delivery min</p></th><th scope="col"><p>Cost Rs</p></th><th scope="col"><p>Result</p></th></tr><tr><td><p>Simple Reflex</p></td><td><p>B</p></td><td><p>25.0</p></td><td><p>27.0</p></td><td><p>110.0</p></td><td><p>On time</p></td></tr><tr><td><p>Model-Based Reflex</p></td><td><p>B</p></td><td><p>25.0</p></td><td><p>27.0</p></td><td><p>110.0</p></td><td><p>On time</p></td></tr><tr><td><p>Goal-Based</p></td><td><p>A</p></td><td><p>35.0</p></td><td><p>36.0</p></td><td><p>80.0</p></td><td><p>On time</p></td></tr><tr><td><p>Utility-Based</p></td><td><p>B</p></td><td><p>25.0</p></td><td><p>27.0</p></td><td><p>110.0</p></td><td><p>On time</p></td></tr><tr><td><p>Learning</p></td><td><p>B</p></td><td><p>25.0</p></td><td><p>27.0</p></td><td><p>110.0</p></td><td><p>On time</p></td></tr><tr><td><p>Hierarchical</p></td><td><p>B</p></td><td><p>25.0</p></td><td><p>27.0</p></td><td><p>110.0</p></td><td><p>On time</p></td></tr><tr><td><p>Contextual</p></td><td><p>A</p></td><td><p>35.0</p></td><td><p>36.0</p></td><td><p>80.0</p></td><td><p>On time</p></td></tr></table></div>
+<h3>Case 3 Against the clock</h3>
+<p>Weather: rain. Order: urgent. Deadline: 35 minutes. Traffic on A, B, and C: heavy, moderate, light. Peak hour is off.</p>
+<div class="table-wrap"><table><tr><th scope="col"><p>Agent</p></th><th scope="col"><p>Route</p></th><th scope="col"><p>Estimate min</p></th><th scope="col"><p>Delivery min</p></th><th scope="col"><p>Cost Rs</p></th><th scope="col"><p>Result</p></th></tr><tr><td><p>Simple Reflex</p></td><td><p>B</p></td><td><p>31.0</p></td><td><p>39.0</p></td><td><p>110.0</p></td><td><p>Late</p></td></tr><tr><td><p>Model-Based Reflex</p></td><td><p>B</p></td><td><p>31.0</p></td><td><p>39.0</p></td><td><p>110.0</p></td><td><p>Late</p></td></tr><tr><td><p>Goal-Based</p></td><td><p>B</p></td><td><p>31.0</p></td><td><p>39.0</p></td><td><p>110.0</p></td><td><p>Late</p></td></tr><tr><td><p>Utility-Based</p></td><td><p>C</p></td><td><p>33.0</p></td><td><p>34.0</p></td><td><p>95.0</p></td><td><p>On time</p></td></tr><tr><td><p>Learning</p></td><td><p>B</p></td><td><p>31.0</p></td><td><p>39.0</p></td><td><p>110.0</p></td><td><p>Late</p></td></tr><tr><td><p>Hierarchical</p></td><td><p>B</p></td><td><p>31.0</p></td><td><p>39.0</p></td><td><p>110.0</p></td><td><p>Late</p></td></tr><tr><td><p>Contextual</p></td><td><p>C</p></td><td><p>33.0</p></td><td><p>34.0</p></td><td><p>95.0</p></td><td><p>On time</p></td></tr></table></div>
+<h3>Learning before and after feedback</h3>
+<p>For each case, training completed three trips on each of the three routes. This produced nine observations. The urgent rainy case is the clearest example: B was predicted at 31 minutes, but its delivery result was 39. C was predicted at 33, but its result was 34. Learning changed the selected route from B to C.</p>
+<div class="table-wrap"><table><tr><th scope="col"><p>Case</p></th><th scope="col"><p>Before route</p></th><th scope="col"><p>After route</p></th><th scope="col"><p>Learned min</p></th><th scope="col"><p>Delivery min</p></th></tr><tr><td><p>1</p></td><td><p>A</p></td><td><p>A</p></td><td><p>18.0</p></td><td><p>18.0</p></td></tr><tr><td><p>2</p></td><td><p>B</p></td><td><p>B</p></td><td><p>27.0</p></td><td><p>27.0</p></td></tr><tr><td><p>3</p></td><td><p>B</p></td><td><p>C</p></td><td><p>34.0</p></td><td><p>34.0</p></td></tr></table></div>
+<h2>5 Comparison of the agents</h2>
+<div class="table-wrap"><table><tr><th scope="col"><p>Agent</p></th><th scope="col"><p>Main method</p></th><th scope="col"><p>Normal</p></th><th scope="col"><p>Traffic</p></th><th scope="col"><p>Rain urgent</p></th></tr><tr><td><p>Simple Reflex</p></td><td><p>Traffic rules</p></td><td><p>A</p></td><td><p>B</p></td><td><p>B</p></td></tr><tr><td><p>Model-Based Reflex</p></td><td><p>Remembered state</p></td><td><p>A</p></td><td><p>B</p></td><td><p>B</p></td></tr><tr><td><p>Goal-Based</p></td><td><p>Deadline goal</p></td><td><p>A</p></td><td><p>A</p></td><td><p>B</p></td></tr><tr><td><p>Utility-Based</p></td><td><p>Weighted score</p></td><td><p>A</p></td><td><p>B</p></td><td><p>C</p></td></tr><tr><td><p>Learning</p></td><td><p>Learned error</p></td><td><p>A</p></td><td><p>B</p></td><td><p>B</p></td></tr><tr><td><p>Hierarchical</p></td><td><p>Ordered tasks</p></td><td><p>A</p></td><td><p>B</p></td><td><p>B</p></td></tr><tr><td><p>Contextual</p></td><td><p>Context rules</p></td><td><p>A</p></td><td><p>A</p></td><td><p>C</p></td></tr></table></div>
+<p>All agents choose A in normal conditions. Under heavy traffic, Goal-Based and Contextual choose A for different reasons: its estimate meets the goal, and its cost is lowest. The other agents choose B.</p>
+<p>In rain with an urgent order, Utility-Based and Contextual choose C and meet the deadline. The other untrained agents choose B and arrive late. The Learning Agent also chooses C after feedback. Selecting the same route does not mean agents used the same reasoning.</p>
+<h2>6 Additional checks</h2>
+<p>Memory: Heavy traffic was observed on A. The next observation omitted that reading. The Model-Based Agent retained the value and chose B.</p>
+<p>Hierarchy: Five steps completed in the correct order. When all roads were closed, route selection blocked and the later tasks stopped.</p>
+<p>Deadline: A one-minute deadline was reported as impossible by the Goal-Based Agent. No agent was marked on time.</p>
+<p>Route conditions: Checks included one open road, all roads closed, all roads busy, rain with no protected road, additional routes, zero costs, and invalid input.</p>
+<p>Learning: Checks covered the mean-error update, separate contexts, feedback validation, and the route change after training.</p>
+<h2>7 Conclusion</h2>
+<p>For these three cases, the Contextual Agent is the most suitable starting choice. It meets all three deadlines without training and has a total route cost of Rs 255. The Utility-Based Agent also meets every deadline, with a total cost of Rs 285. The Learning Agent becomes a strong alternative when previous delivery results are available.</p>
+<p>This conclusion applies to these example routes, policies, and synthetic delays. It does not prove that one architecture is always best. The useful result is that changing an agent&#x27;s architecture changes how it uses information and makes a decision.</p>
+<h2>8 Running the program</h2>
+<p>Install the packages with python -m pip install -r requirements.txt. Start the web interface with python run.py. Open http://127.0.0.1:8501. Run python main.py to compare all three cases in the terminal. Run python main.py --scenario storm --train 3 --traces to inspect a trained example.</p>
+<p>Run python -m unittest discover -s tests -v for the tests. The main agent classes are in agents.py. The shared inputs are in scenarios.py, the delivery model is in environment.py, and the comparison and feedback loop are in simulation.py. The web interface is in app.py. The report and diagrams can be recreated with python build_report.py.</p>
+<p>The web interface supports one to eight routes, custom delivery conditions, learning feedback, a missing-observation memory test, and task-by-task execution. CSV and JSON downloads save the current results.</p>
+  </main>
+</body>
+</html>

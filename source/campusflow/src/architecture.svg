@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 842" width="1200" height="842" role="img" aria-label="CampusFlow system architecture">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#435896" d="M0 0 10 5 0 10z"/></marker>
+<marker id="back" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#a7541f" d="M0 0 10 5 0 10z"/></marker>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172849;font-size:21px}.h{font-weight:700;font-size:28px}.tag{font-weight:700;font-size:17px;letter-spacing:2px}.small{font-size:19px;fill:#435576}.c{text-anchor:middle}.wire{fill:none;stroke:#435896;stroke-width:3.8;marker-end:url(#arrow)}.two{marker-start:url(#arrow)}.d{stroke-dasharray:9 6}.white{fill:white}.line{stroke:#c9d4ec;stroke-width:2}</style>
+</defs>
+<rect width="1200" height="842" rx="24" fill="#f3f6fc"/>
+<rect x="30" y="25" width="1140" height="94" rx="17" fill="#182b59"/>
+<text x="56" y="62" class="tag" style="fill:#7aefcf">REQUEST</text>
+<text x="55" y="95" class="white">Class type, size and a fixed 11:00 slot</text>
+<path d="M583 44v56" stroke="#7085b9" stroke-width="2"/>
+<text x="625" y="62" class="tag" style="fill:#7aefcf">SIMULATED CAMPUS</text><text x="625" y="95" class="white">Five rooms, live availability and closure events</text>
+<path class="wire" d="M190 119V204"/><path class="wire" d="M780 119V158H600V204"/>
+<text x="210" y="167" class="small">Submit</text><text x="805" y="167" class="small">Observe a change</text>
+<rect x="30" y="209" width="315" height="187" rx="18" fill="#e2e6ff" stroke="#aeb9ef"/>
+<rect x="443" y="209" width="314" height="187" rx="18" fill="#d7f4f0" stroke="#92d6ca"/>
+<rect x="855" y="209" width="315" height="187" rx="18" fill="#fff0dd" stroke="#eec497"/>
+<g class="c">
+<text x="187" y="247" class="tag" style="fill:#4856bc">01    PLAN</text>
+<text x="187" y="288" class="h">Scheduler</text><text x="187" y="329">Select a strategy.</text><text x="187" y="360">Propose a room or retry.</text>
+<text x="600" y="247" class="tag" style="fill:#08776e">02    INSPECT</text>
+<text x="600" y="288" class="h">Resource</text><text x="600" y="329">Verify the live inventory.</text><text x="600" y="360">Commit valid bookings.</text>
+<text x="1012" y="247" class="tag" style="fill:#a7541f">03    CRITIQUE</text>
+<text x="1012" y="288" class="h">Evaluator</text><text x="1012" y="329">Check seats and PCs.</text><text x="1012" y="360">Compare unused seats.</text>
+<text x="393" y="288" class="small">Check</text><text x="805" y="288" class="small">Facts</text>
+</g>
+<path class="wire" d="M345 310H437"/><path class="wire" d="M757 310H849"/>
+<path d="M920 396v47H265v-41" fill="none" stroke="#a7541f" stroke-width="4" marker-end="url(#back)"/>
+<rect x="357" y="422" width="473" height="44" rx="10" fill="#f3f6fc"/>
+<text x="593" y="450" class="c" style="fill:#95420f;font-weight:600">Feedback   /   accept, reject or improve</text>
+<path class="wire d two" d="M120 403v98"/><path class="wire d two" d="M1012 403v98"/>
+<rect x="30" y="507" width="1140" height="96" rx="18" class="line" fill="white"/>
+<text x="55" y="547" class="h">Shared board</text><text x="55" y="577" class="small">Current run only</text>
+<text x="320" y="546">Room status and bookings</text><text x="320" y="577" class="small">Published by Resource</text>
+<text x="690" y="546">Rejections and event log</text><text x="690" y="577" class="small">Short-term memory guides the next action</text>
+<path class="wire d two" d="M191 610v54"/><path class="wire d two" d="M600 610v54"/><path class="wire" d="M1012 603v61"/>
+<rect x="30" y="670" width="340" height="146" rx="17" fill="#e2e6ff"/>
+<rect x="396" y="670" width="408" height="146" rx="17" fill="#d7f4f0"/>
+<rect x="830" y="670" width="340" height="146" rx="17" fill="#182b59"/>
+<g class="c"><text x="200" y="715" class="h">Qwen 0.5B</text><text x="200" y="754">Scheduler reads state,</text><text x="200" y="785">then prompts locally.</text>
+<text x="600" y="715" class="h">SQLite memory</text><text x="600" y="754">Retrieve rules and prior warnings.</text><text x="600" y="785">Save the outcome after each run.</text>
+<text x="1000" y="715" class="white h">Stop</text><text x="1000" y="754" class="white">Book, block or report</text><text x="1000" y="785" class="white">no feasible room.</text></g>
+</svg>

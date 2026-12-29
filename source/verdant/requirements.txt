@@ -1,0 +1,5 @@
+streamlit>=1.45,<2
+openai>=1.75,<3
+mcp>=1.12,<2
+chromadb>=1.0,<2
+graphviz>=0.20,<1

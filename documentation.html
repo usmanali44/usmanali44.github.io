@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assignment Documentation | Usman</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-nav wrap">
+      <a class="wordmark" href="index.html">Usman <span> / ABM</span></a>
+      <nav aria-label="Portfolio"><a href="index.html#assignments">Assignments</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap guide">
+    <h1>Assignment documentation</h1>
+    <nav class="docs-nav" aria-label="Assignment documentation">
+      <a href="#dispatch-lab">Dispatch Lab</a>
+      <a href="#verdant">Verdant Customer Care</a>
+      <a href="#campusflow">CampusFlow</a>
+    </nav>
+
+    <section class="card" id="dispatch-lab" aria-labelledby="dispatch-title">
+      <p class="item-label">Assignment 1</p>
+      <h2 id="dispatch-title">Dispatch Lab</h2>
+      <p>Seven independent agents choose a delivery route from the same conditions. The interface compares their choices and shows each agent’s decision trace, including how the learning agent adapts after observing travel times.</p>
+      <h3>Run the assignment</h3>
+      <ol>
+        <li>Download and extract the source ZIP. Open the <code>dispatch-lab</code> folder with Python 3.11 or newer.</li>
+        <li>Install the dependencies with <code>python -m pip install -r requirements.txt</code> and start the interface with <code>python run.py</code>.</li>
+        <li>Open <code>http://127.0.0.1:8501</code>. Choose the urgent rainy scenario and compare the seven decisions. Under the Learning Agent, train three rounds and check how its preferred route changes.</li>
+      </ol>
+      <p>To run the scenario from a terminal with the Python standard library, use <code>python main.py --scenario storm --train 3 --traces</code>.</p>
+      <ul class="resource-list">
+        <li><a href="source/dispatch-lab.zip">Source ZIP</a></li>
+        <li><a href="source/dispatch-lab/README.md">Project README</a></li>
+        <li><a href="reports/dispatch-lab.html">Technical report</a></li>
+        <li><a href="source/dispatch-lab/results/required-test-results.csv">Test results CSV</a></li>
+      </ul>
+    </section>
+
+    <section class="card" id="verdant" aria-labelledby="verdant-title">
+      <p class="item-label">Assignment 2</p>
+      <h2 id="verdant-title">Verdant Customer Care</h2>
+      <p>The customer-support agent combines policy retrieval, conversation and customer memory, and an MCP server that looks up orders and proposes actions. Staff review proposed resolutions in a separate workspace.</p>
+      <h3>Run the assignment</h3>
+      <ol>
+        <li>Download and extract the source ZIP. Open the <code>verdant</code> folder with Python 3.12.</li>
+        <li>On Windows, run <code>py -3.12 setup.py</code>. The setup creates an isolated environment and opens the Streamlit app.</li>
+        <li>For the full chat demo, enter your own OpenAI API key and a model available to your account. Build the policy index in <strong>Knowledge &amp; memory</strong>, then follow the steps in <strong>Demo &amp; evidence</strong>.</li>
+        <li>To see the local order workflow, open <strong>Orders &amp; staff review</strong>, mark order VD-1001 lost, and invoke the MCP lookup in <strong>Demo &amp; evidence</strong>.</li>
+      </ol>
+      <ul class="resource-list">
+        <li><a href="source/verdant.zip">Source ZIP</a></li>
+        <li><a href="source/verdant/README.md">Project README</a></li>
+        <li><a href="reports/verdant.html">Technical report</a></li>
+        <li><a href="source/verdant/VALIDATION.md">Validation notes</a></li>
+      </ul>
+    </section>
+
+    <section class="card" id="campusflow" aria-labelledby="campusflow-title">
+      <p class="item-label">Assignment 3</p>
+      <h2 id="campusflow-title">CampusFlow</h2>
+      <p>The Scheduler, Resource agent, and Evaluator allocate classrooms and labs against capacity, availability, and equipment constraints. The project compares seven reasoning methods on six scenarios across three seeds.</p>
+      <h3>Run the assignment</h3>
+      <ol>
+        <li>Open the <strong>Browser replay</strong> to inspect the recorded trials and results without installing anything.</li>
+        <li>For a live run on Windows, extract the source ZIP and follow the project README to install the local Qwen runtime.</li>
+        <li>Start <code>python src/app.py</code> from the project folder. Try <strong>04 Sudden closure</strong> with <strong>ReAct + Reflection</strong> and seed <strong>17</strong>. Step through the decisions to see how the agents adapt.</li>
+      </ol>
+      <ul class="resource-list">
+        <li><a href="source/campusflow.zip">Source ZIP</a></li>
+        <li><a href="source/campusflow/README.md">Project README</a></li>
+        <li><a href="reports/campusflow.html">Technical report</a></li>
+        <li><a href="source/campusflow/evidence/comparison.csv">Comparison CSV</a></li>
+        <li><a href="campusflow-replay.html">Browser replay</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

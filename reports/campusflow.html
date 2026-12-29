@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusFlow | Technical report</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to report</a>
+  <header class="site-header">
+    <div class="site-nav wrap">
+      <a class="wordmark" href="../index.html">Usman <span> / ABM</span></a>
+      <nav aria-label="Portfolio"><a href="../documentation.html#campusflow">Assignment documentation</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap guide report">
+    <h1>CampusFlow technical report</h1>
+    <div class="table-wrap"><table><tr><th scope="col"><img src="campusflow/figure-1.webp" alt="University of Central Punjab logo" loading="lazy"></th><th scope="col"><p>Instructor</p></th><th scope="col"><p>Team members</p></th><th scope="col"><p>Roll numbers</p></th></tr><tr><td><img src="campusflow/figure-1.webp" alt="University of Central Punjab logo" loading="lazy"></td><td><p>Zishan Hussain Chuhan</p></td><td><p>Usman</p></td><td></td></tr><tr><td><img src="campusflow/figure-1.webp" alt="University of Central Punjab logo" loading="lazy"></td><td></td><td><p>Eisha Fatima</p><p>M. Amish</p></td><td></td></tr></table></div>
+<img src="campusflow/figure-2.webp" alt="CampusFlow, a simulated university campus" loading="lazy">
+<p>ASSIGNMENT 03      /      GROUP PROJECT                                      DUE 18 DECEMBER 2026</p>
+<p>Intelligent multi-agent classroomand laboratory allocation</p>
+<p>Adaptive reasoning and self-reflection</p>
+<p>A room can have enough seats and still leave five students without a computer. CampusFlow uses three agents to check a proposal, react to a closure and explain why a booking changed.</p>
+<h3>What the experiment found</h3>
+<p>ReAct with reflection reached the best valid outcome in all 18 trials. Its advantage came from a second, rule-based check of every available room. Plain ReAct and Tree of Thought each succeeded 15 times, for different reasons.</p>
+<img src="campusflow/figure-3.webp" alt="A proposed booking for Lab 2 changes to Lab 4 after a closure." loading="lazy">
+<p>Figure 1. The 35-student lab request in case C4, using ReAct with reflection and seed 17.</p>
+<p>01     /     SYSTEM DESIGN</p>
+<h2>How the three agents reach a decision</h2>
+<p>CampusFlow simulates one 11:00 request at a time. A room must be free and have a seat for every student. A lab also needs one working PC per student. Among feasible rooms, the scheduler prefers the fewest spare seats, breaking ties by room ID.</p>
+<img src="campusflow/figure-4.webp" alt="Scheduler asks Resource to check inventory. Evaluator returns feedback. All three agents use the shared board and the scheduler retrieves memory." loading="lazy">
+<p>Figure 2. Solid arrows show requests, observations and feedback. Dashed arrows show access to shared state, inference and stored experience.</p>
+<h3>Two ways to communicate</h3>
+<p>The Scheduler sends a check request directly to Resource, which supplies room facts to the Evaluator. The Evaluator returns a verdict and reasons. The agents also read and write a shared board. Resource broadcasts a closure so later choices see the new inventory.</p>
+<h3>What the model decides</h3>
+<p>A local Qwen2.5-0.5B-Instruct model selects room IDs under a constrained output grammar. Python agents inspect rooms, enforce booking rules and rank alternatives. A separate exhaustive reference function scores each finished run without revealing its answer to the model.</p>
+<h3>Policy retrieval and tools</h3>
+<p>SQLite stores three policy texts with sparse word-count vectors. Cosine similarity retrieves the relevant class policy and the allocation rule for each prompt. Local functions inspect inventory, apply closures and reserve rooms. Each simulation has its own calendar.</p>
+<p>02     /     EXECUTION EVIDENCE</p>
+<h2>When Lab 2 closes after planning</h2>
+<p>At 11:00, 35 students need computers. Lab 2 initially qualifies with 40 working PCs. After the Scheduler proposes it, Resource reports a closure. The Evaluator rejects B. The Scheduler checks the alternatives and revises the booking to E, the only feasible room left.</p>
+<img src="campusflow/figure-5.webp" alt="Dashboard at event eight. Lab 2 is closed and the Scheduler sends a revised request for Lab 4 to Resource." loading="lazy">
+<p>Figure 3. Live run paused at event 8 of 13. Resource verifies E at event 9 and commits it at event 11. The full trace is in evidence/traces.jsonl, case index 3, seed 17, ReAct + Reflection.</p>
+<h3>What changed when the agents remembered</h3>
+<p>A separate 50-student lab experiment used plain ReAct twice with seed 17. In the first run, short-term memory excluded each rejected room from the next model call. A lacked 20 PCs, B lacked 10 and Hall D had none. Lab C was busy.</p>
+<img src="campusflow/figure-6.webp" alt="Model proposals drop from four to one after the SQLite session is reopened." loading="lazy">
+<p>Figure 4. The same request before and after reopening the episode database. Both runs booked E.</p>
+<p>On the second run, the Scheduler retrieved the earlier warnings and checked A, B and D before prompting. This reduced model calls while retaining the inspections. A repaired room can qualify again. The paired traces are in evidence/memory_repeat.json.</p>
+<p>03     /     EXPERIMENTAL DESIGN</p>
+<h2>Seven methods on the same six cases</h2>
+<p>Each method ran once per case at seeds 17, 42 and 93, giving 126 trials. The test rotated method order, reset inventory and used empty episodic memory for each trial. The separate memory experiment did not enter the comparison.</p>
+<h3>How each method stops</h3>
+<div class="table-wrap"><table><tr><th scope="col"><p>Strategy</p></th><th scope="col"><p>Decision procedure and stopping condition</p></th></tr><tr><td><p>Input–Output</p></td><td><p>A single direct prompt returns one room ID or N for no fit. Validation blocks an invalid booking.</p></td></tr><tr><td><p>CoT</p></td><td><p>A structured check lists requirements and per-room shortfalls or spare seats. One prompt selects the answer from this summary.</p></td></tr><tr><td><p>Few-Shot CoT</p></td><td><p>The same checks and prompt include three worked examples of a PC shortage, lecture fit and no feasible room. One answer ends the run.</p></td></tr><tr><td><p>CoT + Self-Consistency</p></td><td><p>Five independent structured attempts use different seeds. The majority wins. Without a majority, use the most votes, then feasible rank and ID.</p></td></tr><tr><td><p>Tree of Thought</p></td><td><p>The model orders five branches. Each branch checks feasibility before simulating spare seats. Prune failures and select the least waste after all five.</p></td></tr><tr><td><p>ReAct</p></td><td><p>Choose, inspect and observe. Exclude each failed choice. Stop at the first valid room, an empty candidate set or five proposals.</p></td></tr><tr><td><p>ReAct + Reflection</p></td><td><p>Audit the proposal against all current alternatives. If invalid or wasteful, revise to the best verified fit and check again. The same five-cycle limit applies.</p></td></tr></table></div>
+<h3>Reference outcomes</h3>
+<div class="table-wrap"><table><tr><th scope="col"><p>Case</p></th><th scope="col"><p>Request and condition</p></th><th scope="col"><p>Best choice</p></th></tr><tr><td><p>C1</p></td><td><p>Lecture for 46. PCs are optional.</p></td><td><p>E, 9 spare seats</p></td></tr><tr><td><p>C2</p></td><td><p>Lab for 35. A has only 30 working PCs.</p></td><td><p>B, 40 PCs</p></td></tr><tr><td><p>C3</p></td><td><p>Lab for 50. Only E has 50 or more working PCs.</p></td><td><p>E, 52 PCs</p></td></tr><tr><td><p>C4</p></td><td><p>Lab for 35. B closes after the first proposal.</p></td><td><p>E, 52 PCs</p></td></tr><tr><td><p>C5</p></td><td><p>Lab for 53. Even E has only 52 working PCs.</p></td><td><p>N, no fit</p></td></tr><tr><td><p>C6</p></td><td><p>Lab for 38. B, C and E are occupied.</p></td><td><p>N, no fit</p></td></tr></table></div>
+<h3>Controls and measurements</h3>
+<p>The local CPU runtime used six threads, temperature 0.65 and top-p 0.95. Prompts used the same inventory and policies. The trial timer covers observation through episode storage, excluding model startup, scoring and screen playback. Each logged event counts as a step. Token counts include input and generated tokens for every model call.</p>
+<p>04     /     EXPERIMENTAL RESULTS</p>
+<h2>A valid booking can still waste seats</h2>
+<p>ReAct accepted a 60-seat hall for 46 students in every C1 run. Lab 4 had 55 seats and could host the same lecture. The reflection check recovered those five seats by comparing all feasible choices before committing.</p>
+<div class="table-wrap"><table><tr><th scope="col"><p>Method</p></th><th scope="col"><p>Correct</p></th><th scope="col"><p>Accuracy</p></th><th scope="col"><p>Consistency</p></th><th scope="col"><p>Time (s)</p></th><th scope="col"><p>Steps</p></th><th scope="col"><p>Calls</p></th><th scope="col"><p>Tokens</p></th></tr><tr><td><p>Input–Output</p></td><td><p>2/18</p></td><td><p>11.1%</p></td><td><p>44.4%</p></td><td><p>0.649</p></td><td><p>7.3</p></td><td><p>1.0</p></td><td><p>137.0</p></td></tr><tr><td><p>CoT</p></td><td><p>1/18</p></td><td><p>5.6%</p></td><td><p>77.8%</p></td><td><p>0.933</p></td><td><p>10.2</p></td><td><p>1.0</p></td><td><p>198.7</p></td></tr><tr><td><p>Few-Shot CoT</p></td><td><p>1/18</p></td><td><p>5.6%</p></td><td><p>38.9%</p></td><td><p>1.539</p></td><td><p>10.1</p></td><td><p>1.0</p></td><td><p>323.7</p></td></tr><tr><td><p>CoT + Self-Consistency</p></td><td><p>2/18</p></td><td><p>11.1%</p></td><td><p>77.8%</p></td><td><p>4.760</p></td><td><p>23.3</p></td><td><p>5.0</p></td><td><p>993.3</p></td></tr><tr><td><p>Tree of Thought</p></td><td><p>15/18</p></td><td><p>83.3%</p></td><td><p>100.0%</p></td><td><p>3.394</p></td><td><p>12.3</p></td><td><p>5.0</p></td><td><p>675.0</p></td></tr><tr><td><p>ReAct</p></td><td><p>15/18</p></td><td><p>83.3%</p></td><td><p>100.0%</p></td><td><p>2.039</p></td><td><p>15.4</p></td><td><p>2.7</p></td><td><p>410.4</p></td></tr><tr><td><p>ReAct + Reflection</p></td><td><p>18/18</p></td><td><p>100.0%</p></td><td><p>100.0%</p></td><td><p>0.695</p></td><td><p>11.3</p></td><td><p>1.0</p></td><td><p>140.7</p></td></tr></table></div>
+<p>Table 1. A correct result matches the best final room or a justified N. Consistency is the average share of three seeds matching each case’s most common answer. Time, steps, calls and tokens are means per trial.</p>
+<img src="campusflow/figure-7.webp" alt="Correct runs out of three for every method and case. Tree of Thought misses the closure and plain ReAct misses the best lecture room." loading="lazy">
+<p>Figure 5. Correct outcomes per case. Green indicates three successes. C1–C6 are defined on the previous page.</p>
+<h3>Where the methods differed</h3>
+<p>Examples added 125 tokens per trial on average. Few-Shot CoT and zero-shot CoT both scored 1/18. Voting raised that to 2/18 at about five times the token cost. For C2 at seed 17, four of five votes favored A, although it lacked five PCs.</p>
+<p>Tree of Thought scored well on a static inventory. All three C4 plans became stale when B closed. ReAct adapted by trying another room. Its 100% consistency also included three identical, suboptimal lecture bookings.</p>
+<h3>Limits of the result</h3>
+<p>The reflective strategy used a deterministic ranking pass after one model proposal. That explains its low cost and perfect score here. Six synthetic cases, three seeds and one small model do not establish performance on real timetables. The comparison measures complete strategies, including their tools.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+Dispatch Lab Python verification
+Date: 14 October 2026
+
+Automated checks
+26 tests passed using python -m unittest discover -s tests -v.
+24 tests verify the agents, environment, learning feedback, state, workflow,
+scenario validation, reproducibility, route conditions, and exports.
+2 interface tests verify preset changes, training, reset, route additions,
+road closure, and hierarchical progression using Streamlit AppTest.
+
+Common delivery cases
+21 baseline runs: seven agents in each of three common situations.
+3 additional trained Learning Agent runs.
+The baseline and trained results are recorded separately in results/.
+
+Browser checks
+Normal and heavy-traffic comparisons displayed the expected choices.
+The rainy urgent case selected C after Learning Agent training.
+The memory test retained heavy traffic after the reading was omitted.
+The hierarchical workflow completed all five tasks and disabled further steps.
+CSV and JSON downloads completed successfully.
+Seven architecture diagrams displayed in the architecture view.
+
+Document checks
+The Word report was rendered using Microsoft Word.
+All 13 rendered pages were inspected for layout, text, tables, and diagrams.
+The document contains six editable tables and seven architecture diagrams,
+plus the matching title-page artwork. No editing protection is applied.
+Names, roll numbers, section, and instructor remain editable placeholders.
+
+Source language
+All project program files use Python.
+No authored JavaScript, HTML, CSS, or Node.js project is included.

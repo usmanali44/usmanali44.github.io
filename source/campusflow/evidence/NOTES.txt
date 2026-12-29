@@ -1,0 +1,41 @@
+ASSIGNMENT CHECKLIST AND EVIDENCE INDEX
+
+1   Communication     Board.send records addressed messages and broadcasts.
+                      Scheduler calls Resource.inspect and Evaluator.review.
+                      Agents use Board.rooms and Board.rejected as shared state.
+2   Observation       Resource.observe, inspect and change. See C4 closure.
+3   Adaptation        C4, ReAct seed 17 switches away from newly closed B.
+4   Iteration         Scheduler.react eliminates rejected IDs. Five-cycle bound.
+                      Tree ends after five branches. Voting ends after five calls.
+5   Input-Output      Scheduler.once method 0. Single prompt and final guard.
+6   CoT               Scheduler.structured logs requirements, checks and answer.
+7   Few-Shot          Same checklist plus three worked examples. Compare rows 2
+                      and 3 in the report. Examples are distinct from test cases.
+8   Self-consistency  Five separate generations with base seed + 101*i. For C2
+                      seed 17 the votes A,A,A,B,A favor a room short of PCs.
+9   Tree of Thought   Scheduler.tree scores each surviving booking alternative.
+10  ReAct             Select, inspect, observe and retry. In C3 seed 17 the
+                      candidate set shrinks after each failed inspection.
+11  Memory            memory_repeat.json includes two complete traces separated
+                      by closing and reopening SQLite. Inspect Recall and Adapt.
+12  Reflection        C4 seed 17, ReAct + Reflection. Draft B changes to E.
+                      C1 illustrates correction even when a feasible room exists.
+13  Evaluation        comparison.csv and runs.csv summarize traces.jsonl.
+                      Each row of summary.json includes the per-case hit counts.
+
+126 trials = 7 methods x 6 common requests x 3 seeds. The two extra memory
+runs are separate. Model generation used Qwen2.5 0.5B Instruct Q4_K_M, the
+llama.cpp b6092 CPU backend, context 2048, one slot, six threads, no prompt
+reuse, temperature 0.65, top-p 0.95. The grammar restricts room IDs. No
+reference labels enter prompts. Only ReAct strategies may use post-change
+feedback to replace a proposal. Reference scoring always uses final state.
+
+Timing uses perf_counter in Scheduler.run. Startup, initial policy lookup,
+benchmark reference scoring, streaming to files and UI playback are excluded.
+Steps count all events, including observations and storage. Check model calls
+separately. Resource use is the server-reported evaluated + generated tokens.
+The word-count policy retrieval index and episode store are both in SQLite.
+
+Submitted evidence is immutable during normal app use. Recorded event wording
+can differ slightly from current UI prose. Tests replay the original model
+answers while checking prompts, seed, eligibility, event types and outcomes.

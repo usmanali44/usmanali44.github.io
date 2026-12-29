@@ -1,0 +1,135 @@
+[
+  {
+    "method": "Input–Output",
+    "correct": 2,
+    "count": 18,
+    "accuracy": 11.1,
+    "consistency": 44.4,
+    "seconds": 0.649,
+    "steps": 7.3,
+    "calls": 1,
+    "tokens": 137,
+    "hits": [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "CoT",
+    "correct": 1,
+    "count": 18,
+    "accuracy": 5.6,
+    "consistency": 77.8,
+    "seconds": 0.933,
+    "steps": 10.2,
+    "calls": 1,
+    "tokens": 198.7,
+    "hits": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "Few-Shot CoT",
+    "correct": 1,
+    "count": 18,
+    "accuracy": 5.6,
+    "consistency": 38.9,
+    "seconds": 1.539,
+    "steps": 10.1,
+    "calls": 1,
+    "tokens": 323.7,
+    "hits": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "method": "CoT + Self-Consistency",
+    "correct": 2,
+    "count": 18,
+    "accuracy": 11.1,
+    "consistency": 77.8,
+    "seconds": 4.76,
+    "steps": 23.3,
+    "calls": 5,
+    "tokens": 993.3,
+    "hits": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "method": "Tree of Thought",
+    "correct": 15,
+    "count": 18,
+    "accuracy": 83.3,
+    "consistency": 100.0,
+    "seconds": 3.394,
+    "steps": 12.3,
+    "calls": 5,
+    "tokens": 675,
+    "hits": [
+      3,
+      3,
+      3,
+      0,
+      3,
+      3
+    ]
+  },
+  {
+    "method": "ReAct",
+    "correct": 15,
+    "count": 18,
+    "accuracy": 83.3,
+    "consistency": 100.0,
+    "seconds": 2.039,
+    "steps": 15.4,
+    "calls": 2.7,
+    "tokens": 410.4,
+    "hits": [
+      0,
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  {
+    "method": "ReAct + Reflection",
+    "correct": 18,
+    "count": 18,
+    "accuracy": 100,
+    "consistency": 100.0,
+    "seconds": 0.695,
+    "steps": 11.3,
+    "calls": 1,
+    "tokens": 140.7,
+    "hits": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  }
+]

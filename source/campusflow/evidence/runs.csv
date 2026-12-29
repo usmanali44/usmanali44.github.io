@@ -1,0 +1,127 @@
+case,title,method,seed,choice,target,valid,correct,seconds,steps,calls,tokens
+1,Lecture seating,Input–Output,17,A,E,False,False,0.3844,7,1,137
+1,Lecture seating,CoT,17,A,E,False,False,0.5715,10,1,193
+1,Lecture seating,Few-Shot CoT,17,A,E,False,False,1.0526,10,1,318
+1,Lecture seating,CoT + Self-Consistency,17,A,E,False,False,5.0861,23,5,965
+1,Lecture seating,Tree of Thought,17,E,E,True,True,3.6605,13,5,675
+1,Lecture seating,ReAct,17,D,E,True,False,2.2912,16,3,442
+1,Lecture seating,ReAct + Reflection,17,E,E,True,True,0.751,12,1,141
+2,Five missing PCs,CoT,17,A,B,False,False,1.047,10,1,195
+2,Five missing PCs,Few-Shot CoT,17,A,B,False,False,1.6324,10,1,320
+2,Five missing PCs,CoT + Self-Consistency,17,A,B,False,False,5.3315,23,5,975
+2,Five missing PCs,Tree of Thought,17,B,B,True,True,3.8187,13,5,675
+2,Five missing PCs,ReAct,17,B,B,True,True,0.7835,8,1,141
+2,Five missing PCs,ReAct + Reflection,17,B,B,True,True,0.8057,9,1,141
+2,Five missing PCs,Input–Output,17,A,B,False,False,0.745,7,1,137
+3,Capacity pressure,Few-Shot CoT,17,A,E,False,False,1.866,10,1,335
+3,Capacity pressure,CoT + Self-Consistency,17,E,E,True,True,3.4349,24,5,1050
+3,Capacity pressure,Tree of Thought,17,E,E,True,True,3.0942,13,5,675
+3,Capacity pressure,ReAct,17,E,E,True,True,3.5308,20,4,637
+3,Capacity pressure,ReAct + Reflection,17,E,E,True,True,0.7632,12,1,141
+3,Capacity pressure,Input–Output,17,A,E,False,False,0.7732,7,1,137
+3,Capacity pressure,CoT,17,E,E,True,True,1.1471,11,1,210
+4,Sudden closure,CoT + Self-Consistency,17,A,E,False,False,5.2555,24,5,975
+4,Sudden closure,Tree of Thought,17,B,E,False,False,3.3369,13,5,675
+4,Sudden closure,ReAct,17,E,E,True,True,3.1963,21,4,601
+4,Sudden closure,ReAct + Reflection,17,E,E,True,True,0.7564,13,1,141
+4,Sudden closure,Input–Output,17,A,E,False,False,0.7376,8,1,137
+4,Sudden closure,CoT,17,A,E,False,False,1.02,11,1,195
+4,Sudden closure,Few-Shot CoT,17,A,E,False,False,1.6111,11,1,320
+5,No feasible lab,Tree of Thought,17,N,N,True,True,3.7248,11,5,675
+5,No feasible lab,ReAct,17,N,N,True,True,3.297,21,4,637
+5,No feasible lab,ReAct + Reflection,17,N,N,True,True,0.7507,10,1,141
+5,No feasible lab,Input–Output,17,A,N,False,False,0.7559,7,1,137
+5,No feasible lab,CoT,17,A,N,False,False,1.0952,10,1,214
+5,No feasible lab,Few-Shot CoT,17,A,N,False,False,1.7393,10,1,339
+5,No feasible lab,CoT + Self-Consistency,17,A,N,False,False,5.5853,23,5,1070
+6,Booking conflict,ReAct,17,N,N,True,True,1.5235,13,2,285
+6,Booking conflict,ReAct + Reflection,17,N,N,True,True,0.7388,10,1,139
+6,Booking conflict,Input–Output,17,A,N,False,False,0.6803,7,1,137
+6,Booking conflict,CoT,17,A,N,False,False,0.8945,10,1,185
+6,Booking conflict,Few-Shot CoT,17,A,N,False,False,1.469,10,1,310
+6,Booking conflict,CoT + Self-Consistency,17,A,N,False,False,4.7188,23,5,925
+6,Booking conflict,Tree of Thought,17,N,N,True,True,3.5233,11,5,675
+1,Lecture seating,CoT,42,C,E,False,False,0.9532,10,1,193
+1,Lecture seating,Few-Shot CoT,42,C,E,False,False,1.5869,10,1,318
+1,Lecture seating,CoT + Self-Consistency,42,C,E,False,False,4.863,23,5,965
+1,Lecture seating,Tree of Thought,42,E,E,True,True,3.5536,13,5,675
+1,Lecture seating,ReAct,42,D,E,True,False,1.4909,12,2,288
+1,Lecture seating,ReAct + Reflection,42,E,E,True,True,0.7314,12,1,141
+1,Lecture seating,Input–Output,42,E,E,True,True,0.6964,8,1,137
+2,Five missing PCs,Few-Shot CoT,42,D,B,False,False,1.5839,10,1,320
+2,Five missing PCs,CoT + Self-Consistency,42,C,B,False,False,5.0098,23,5,975
+2,Five missing PCs,Tree of Thought,42,B,B,True,True,3.4291,13,5,675
+2,Five missing PCs,ReAct,42,B,B,True,True,1.4487,12,2,289
+2,Five missing PCs,ReAct + Reflection,42,B,B,True,True,0.695,12,1,141
+2,Five missing PCs,Input–Output,42,C,B,False,False,0.6895,7,1,137
+2,Five missing PCs,CoT,42,C,B,False,False,1.0078,10,1,195
+3,Capacity pressure,CoT + Self-Consistency,42,A,E,False,False,4.945,23,5,1050
+3,Capacity pressure,Tree of Thought,42,E,E,True,True,3.3405,13,5,675
+3,Capacity pressure,ReAct,42,E,E,True,True,2.2704,16,3,450
+3,Capacity pressure,ReAct + Reflection,42,E,E,True,True,0.6705,12,1,141
+3,Capacity pressure,Input–Output,42,C,E,False,False,0.7072,7,1,137
+3,Capacity pressure,CoT,42,A,E,False,False,1.0429,10,1,210
+3,Capacity pressure,Few-Shot CoT,42,D,E,False,False,1.644,10,1,335
+4,Sudden closure,Tree of Thought,42,B,E,False,False,3.3654,13,5,675
+4,Sudden closure,ReAct,42,E,E,True,True,1.3881,13,2,288
+4,Sudden closure,ReAct + Reflection,42,E,E,True,True,0.7095,13,1,141
+4,Sudden closure,Input–Output,42,C,E,False,False,0.6413,8,1,137
+4,Sudden closure,CoT,42,C,E,False,False,0.987,11,1,195
+4,Sudden closure,Few-Shot CoT,42,D,E,False,False,1.4989,11,1,320
+4,Sudden closure,CoT + Self-Consistency,42,C,E,False,False,4.7774,24,5,975
+5,No feasible lab,ReAct,42,N,N,True,True,3.0982,21,4,618
+5,No feasible lab,ReAct + Reflection,42,N,N,True,True,0.6964,10,1,141
+5,No feasible lab,Input–Output,42,C,N,False,False,0.6938,7,1,137
+5,No feasible lab,CoT,42,A,N,False,False,1.0453,10,1,214
+5,No feasible lab,Few-Shot CoT,42,D,N,False,False,1.6719,10,1,339
+5,No feasible lab,CoT + Self-Consistency,42,A,N,False,False,5.2841,23,5,1070
+5,No feasible lab,Tree of Thought,42,N,N,True,True,3.4921,11,5,675
+6,Booking conflict,ReAct + Reflection,42,N,N,True,True,0.6658,10,1,139
+6,Booking conflict,Input–Output,42,B,N,False,False,0.6554,7,1,137
+6,Booking conflict,CoT,42,A,N,False,False,0.9427,10,1,185
+6,Booking conflict,Few-Shot CoT,42,C,N,False,False,1.5919,10,1,310
+6,Booking conflict,CoT + Self-Consistency,42,A,N,False,False,4.848,23,5,925
+6,Booking conflict,Tree of Thought,42,N,N,True,True,3.6368,11,5,675
+6,Booking conflict,ReAct,42,N,N,True,True,1.4833,13,2,284
+1,Lecture seating,Few-Shot CoT,93,A,E,False,False,1.5573,10,1,318
+1,Lecture seating,CoT + Self-Consistency,93,A,E,False,False,4.9563,23,5,965
+1,Lecture seating,Tree of Thought,93,E,E,True,True,3.0645,13,5,675
+1,Lecture seating,ReAct,93,D,E,True,False,0.4497,8,1,141
+1,Lecture seating,ReAct + Reflection,93,E,E,True,True,0.4369,12,1,141
+1,Lecture seating,Input–Output,93,A,E,False,False,0.4092,7,1,137
+1,Lecture seating,CoT,93,A,E,False,False,0.6603,10,1,193
+2,Five missing PCs,CoT + Self-Consistency,93,A,B,False,False,3.2044,23,5,975
+2,Five missing PCs,Tree of Thought,93,B,B,True,True,2.8865,13,5,675
+2,Five missing PCs,ReAct,93,B,B,True,True,1.2643,12,2,288
+2,Five missing PCs,ReAct + Reflection,93,B,B,True,True,0.5881,12,1,141
+2,Five missing PCs,Input–Output,93,E,B,True,False,0.5745,8,1,137
+2,Five missing PCs,CoT,93,A,B,False,False,0.8326,10,1,195
+2,Five missing PCs,Few-Shot CoT,93,C,B,False,False,1.3542,10,1,320
+3,Capacity pressure,Tree of Thought,93,E,E,True,True,2.9161,13,5,675
+3,Capacity pressure,ReAct,93,E,E,True,True,2.1786,20,4,636
+3,Capacity pressure,ReAct + Reflection,93,E,E,True,True,0.4888,12,1,141
+3,Capacity pressure,Input–Output,93,A,E,False,False,0.4532,7,1,137
+3,Capacity pressure,CoT,93,A,E,False,False,0.6179,10,1,210
+3,Capacity pressure,Few-Shot CoT,93,N,E,False,False,1.034,9,1,335
+3,Capacity pressure,CoT + Self-Consistency,93,E,E,True,True,3.7583,24,5,1050
+4,Sudden closure,ReAct,93,E,E,True,True,2.4017,17,3,441
+4,Sudden closure,ReAct + Reflection,93,E,E,True,True,0.7499,13,1,141
+4,Sudden closure,Input–Output,93,E,E,True,True,0.7165,9,1,137
+4,Sudden closure,CoT,93,A,E,False,False,1.0131,11,1,195
+4,Sudden closure,Few-Shot CoT,93,C,E,False,False,1.6238,11,1,320
+4,Sudden closure,CoT + Self-Consistency,93,A,E,False,False,4.8989,24,5,975
+4,Sudden closure,Tree of Thought,93,B,E,False,False,3.4724,13,5,675
+5,No feasible lab,ReAct + Reflection,93,N,N,True,True,0.7668,10,1,141
+5,No feasible lab,Input–Output,93,E,N,False,False,0.7255,7,1,137
+5,No feasible lab,CoT,93,A,N,False,False,1.0712,10,1,214
+5,No feasible lab,Few-Shot CoT,93,N,N,True,True,1.7247,9,1,339
+5,No feasible lab,CoT + Self-Consistency,93,A,N,False,False,5.2145,23,5,1070
+5,No feasible lab,Tree of Thought,93,N,N,True,True,3.4242,11,5,675
+5,No feasible lab,ReAct,93,N,N,True,True,3.1697,21,4,636
+6,Booking conflict,Input–Output,93,E,N,False,False,0.6456,7,1,137
+6,Booking conflict,CoT,93,A,N,False,False,0.8389,10,1,185
+6,Booking conflict,Few-Shot CoT,93,D,N,False,False,1.4554,10,1,310
+6,Booking conflict,CoT + Self-Consistency,93,A,N,False,False,4.5061,23,5,925
+6,Booking conflict,Tree of Thought,93,N,N,True,True,3.359,11,5,675
+6,Booking conflict,ReAct,93,N,N,True,True,1.4404,13,2,285
+6,Booking conflict,ReAct + Reflection,93,N,N,True,True,0.7412,10,1,139

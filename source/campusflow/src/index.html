@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusFlow · Room allocation</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="data:,"></head>
+<body><header><div class="wrap top"><strong class="brand"><svg viewBox="0 0 40 40" width="32"><rect width="40" height="40" fill="#444fcc" rx="11"/><path d="m7 16 13-7 13 7-13 7zM7 22l13 7 13-7M7 28l13 7 13-7" fill="none" stroke="white" stroke-width="2.4" stroke-linejoin="round"/></svg>CampusFlow</strong>
+<nav><button class="selected">Simulation</button><button>Memory</button><button>Experiments</button><button>Architecture</button></nav><span class="online">Qwen 0.5B · Local</span></div></header>
+<main class="wrap"><div id="notice" role="status" hidden></div>
+<section><div class="hero"><div><small>UNIVERSITY OF CENTRAL PUNJAB &nbsp; / &nbsp; ABM 03</small><h1>Room allocation lab</h1><p>One class, five rooms and three agents negotiating the best fit.</p></div><img src="/campus.svg" alt="Isometric campus buildings"></div>
+<div class="grid"><div class="stack">
+<article id="settings"><h2>Class request <span class="tag">11:00 AM</span></h2>
+<label>Scenario<select id="scenario"></select></label>
+<div class="pair"><label>Class type<select id="type"><option>Computer lab</option><option>Lecture</option></select></label><label>Students<input id="size" type="number" min="1" max="120"></label></div>
+<label>Reasoning method<select id="method"></select></label>
+<div id="hint"></div>
+<div class="pair"><label>Close after planning<select id="close"></select></label><label>Seed<input id="seed" type="number" value="17" min="0" max="99999"></label></div>
+<button id="run" class="primary">▶ &nbsp; Run simulation</button>
+<button id="reset" class="quiet">Restore scenario</button>
+</article><article id="outcome"></article>
+</div>
+<div class="stack">
+<article><h2>Room inventory <span class="subtitle">Select a room to edit</span></h2><div id="rooms"></div></article>
+<article><h2>Agent communication <span id="mode" class="tag">Ready</span></h2>
+<div id="network"></div>
+<div id="focus" aria-live="polite">Run a simulation to follow each handoff.</div>
+<div class="controls"><button id="play">Pause</button><button id="step">Step →</button><input aria-label="Event timeline" type="range" min="0" max="0" value="0" id="scrub"><span id="count">0 / 0</span><button id="end">End</button></div></article>
+<article><h2>Decision log <button id="export" class="minor">Save JSON ↓</button></h2><div id="log"></div><details><summary>Model prompts and sampled decisions</summary><div id="prompts"></div></details></article>
+</div></div></section>
+<section hidden><div class="heading"><small>STATE &amp; EXPERIENCE</small><h1>Agent memory</h1><p>A new request starts a fresh calendar. Earlier warnings trigger checks before the next ReAct proposal.</p></div><div class="grid"><article><h2>Working memory</h2><div id="working"></div></article><article><h2>Recent episodes <button class="minor" id="clear">Clear history</button></h2><div id="episodes"></div></article></div></section>
+<section hidden><div class="heading"><small>CONTROLLED COMPARISON</small><h1>Seven strategies, six situations</h1><p>Three seeds per case. Each trial starts with empty memory and the same room snapshot.</p></div>
+<article><h2>Method performance <button id="batch" class="minor">Run 126 trials</button></h2>
+<div class="inline"><select id="dataset"><option>Submitted results</option><option disabled>Latest rerun</option></select><span id="status"></span></div>
+<div id="results" class="scroll"></div>
+<p class="muted">Correct = best valid choice after any closure. Agreement = share matching the most common answer within each case. Time, logged steps, model calls and tokens are means per run.</p></article>
+<div class="split"><article><h2>Correct trials by scenario</h2><div id="heatmap" class="scroll"></div></article>
+<article><h2>Inspect a submitted trial</h2><label>Scenario<select id="reCase"></select></label><label>Method<select id="reMethod"></select></label>
+<label>Seed<select id="reSeed"><option>17</option><option>42</option><option>93</option></select></label><button class="primary" id="replay">Replay recorded run →</button></article></div></section>
+<section hidden><div class="heading"><small>SYSTEM DESIGN</small><h1>How the agents work together</h1></div><article><img class="arch" src="/architecture.svg" alt="Scheduler, Resource and Evaluator message paths, memory and booking loop"></article></section>
+<footer>CampusFlow &nbsp; / &nbsp; Simulated campus data &nbsp; / &nbsp; 11:00 session</footer></main>
+<dialog id="roomDialog"><form id="roomForm"><h2 id="roomTitle"></h2><label>Availability<select id="available"><option>Free</option><option>Unavailable</option></select></label><label>Working computers<input type="number" id="pcs" required min="0"></label><div class="inline"><button type="button" id="cancel">Cancel</button><button class="primary">Update room</button></div></form></dialog>
+<script>const KEY="__KEY__";</script><script src="/ui.js"></script></body></html>

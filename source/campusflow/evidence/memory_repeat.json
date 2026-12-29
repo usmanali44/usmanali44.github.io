@@ -1,0 +1,598 @@
+[
+  {
+    "request": {
+      "title": "Capacity pressure",
+      "size": 50,
+      "lab": true,
+      "close": "",
+      "rooms": [
+        {
+          "id": "A",
+          "name": "Lab 1",
+          "seats": 40,
+          "pcs": 30,
+          "open": true
+        },
+        {
+          "id": "B",
+          "name": "Lab 2",
+          "seats": 45,
+          "pcs": 40,
+          "open": true
+        },
+        {
+          "id": "C",
+          "name": "Lab 3",
+          "seats": 50,
+          "pcs": 48,
+          "open": false
+        },
+        {
+          "id": "D",
+          "name": "Hall 101",
+          "seats": 60,
+          "pcs": 0,
+          "open": true
+        },
+        {
+          "id": "E",
+          "name": "Lab 4",
+          "seats": 55,
+          "pcs": 52,
+          "open": true
+        }
+      ]
+    },
+    "method": "ReAct",
+    "choice": "E",
+    "valid": true,
+    "result": "Lab 4 reserved",
+    "seconds": 3.049,
+    "seed": 17,
+    "events": [
+      {
+        "sender": "Resource",
+        "to": "Board",
+        "text": "11:00 snapshot · Free rooms: A, B, D, E. Inventory published to shared state.",
+        "kind": "Observe",
+        "room": "",
+        "excluded": []
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Board",
+        "text": "Lab policy: each student needs a seat and a working PC. Only free rooms qualify. Choose fewest spare seats, then earliest ID.",
+        "kind": "Retrieve",
+        "room": "",
+        "excluded": []
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Resource",
+        "text": "Cycle 1 · Propose A and request a live check.",
+        "kind": "Act",
+        "room": "A",
+        "excluded": []
+      },
+      {
+        "sender": "Resource",
+        "to": "Evaluator",
+        "text": "A is free · 40 seats · 30 working PCs.",
+        "kind": "Observe",
+        "room": "A",
+        "excluded": []
+      },
+      {
+        "sender": "Evaluator",
+        "to": "Scheduler",
+        "text": "Reject A · 10 seats short, 20 PCs short. Store for this run.",
+        "kind": "Reject",
+        "room": "A",
+        "excluded": [
+          "A"
+        ]
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Board",
+        "text": "Next cycle excludes A.",
+        "kind": "Adapt",
+        "room": "",
+        "excluded": [
+          "A"
+        ]
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Resource",
+        "text": "Cycle 2 · Propose B and request a live check.",
+        "kind": "Act",
+        "room": "B",
+        "excluded": [
+          "A"
+        ]
+      },
+      {
+        "sender": "Resource",
+        "to": "Evaluator",
+        "text": "B is free · 45 seats · 40 working PCs.",
+        "kind": "Observe",
+        "room": "B",
+        "excluded": [
+          "A"
+        ]
+      },
+      {
+        "sender": "Evaluator",
+        "to": "Scheduler",
+        "text": "Reject B · 5 seats short, 10 PCs short. Store for this run.",
+        "kind": "Reject",
+        "room": "B",
+        "excluded": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Board",
+        "text": "Next cycle excludes A, B.",
+        "kind": "Adapt",
+        "room": "",
+        "excluded": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Resource",
+        "text": "Cycle 3 · Propose D and request a live check.",
+        "kind": "Act",
+        "room": "D",
+        "excluded": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "sender": "Resource",
+        "to": "Evaluator",
+        "text": "D is free · 60 seats · 0 working PCs.",
+        "kind": "Observe",
+        "room": "D",
+        "excluded": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "sender": "Evaluator",
+        "to": "Scheduler",
+        "text": "Reject D · 50 PCs short. Store for this run.",
+        "kind": "Reject",
+        "room": "D",
+        "excluded": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Board",
+        "text": "Next cycle excludes A, B, D.",
+        "kind": "Adapt",
+        "room": "",
+        "excluded": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Resource",
+        "text": "Cycle 4 · Propose E and request a live check.",
+        "kind": "Act",
+        "room": "E",
+        "excluded": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "sender": "Resource",
+        "to": "Evaluator",
+        "text": "E is free · 55 seats · 52 working PCs.",
+        "kind": "Observe",
+        "room": "E",
+        "excluded": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "sender": "Evaluator",
+        "to": "Scheduler",
+        "text": "E passes all hard constraints.",
+        "kind": "Accept",
+        "room": "E",
+        "excluded": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "sender": "Resource",
+        "to": "Board",
+        "text": "E reserved for 11:00. The shared calendar now shows it as occupied.",
+        "kind": "Book",
+        "room": "E",
+        "excluded": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Board",
+        "text": "Lab 4 reserved · End of run.",
+        "kind": "Stop",
+        "room": "E",
+        "excluded": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Board",
+        "text": "Episode saved with 3 room warning(s).",
+        "kind": "Save",
+        "room": "",
+        "excluded": [
+          "A",
+          "B",
+          "D"
+        ]
+      }
+    ],
+    "episode": {
+      "size": 50,
+      "lab": true,
+      "method": "ReAct",
+      "result": "Lab 4 reserved",
+      "flags": {
+        "A": [
+          "10 seats short",
+          "20 PCs short"
+        ],
+        "B": [
+          "5 seats short",
+          "10 PCs short"
+        ],
+        "D": [
+          "50 PCs short"
+        ]
+      },
+      "choice": "E"
+    },
+    "steps": 20,
+    "calls": [
+      {
+        "prompt": "Lab policy: each student needs a seat and a working PC. Only free rooms qualify. Choose fewest spare seats, then earliest ID.\nRequest: lab for 50 students. N means none feasible.\nA free 40 seats 30 PCs\nB free 45 seats 40 PCs\nC busy 50 seats 48 PCs\nD free 60 seats 0 PCs\nE free 55 seats 52 PCs\nAlready rejected: {}\nSelect the most promising room to inspect next.",
+        "allowed": [
+          "A",
+          "B",
+          "D",
+          "E"
+        ],
+        "answer": "A",
+        "seed": 17,
+        "tokens": 141
+      },
+      {
+        "prompt": "Lab policy: each student needs a seat and a working PC. Only free rooms qualify. Choose fewest spare seats, then earliest ID.\nRequest: lab for 50 students. N means none feasible.\nA free 40 seats 30 PCs\nB free 45 seats 40 PCs\nC busy 50 seats 48 PCs\nD free 60 seats 0 PCs\nE free 55 seats 52 PCs\nAlready rejected: {'A': ['10 seats short', '20 PCs short']}\nSelect the most promising room to inspect next.",
+        "allowed": [
+          "B",
+          "D",
+          "E"
+        ],
+        "answer": "B",
+        "seed": 118,
+        "tokens": 154
+      },
+      {
+        "prompt": "Lab policy: each student needs a seat and a working PC. Only free rooms qualify. Choose fewest spare seats, then earliest ID.\nRequest: lab for 50 students. N means none feasible.\nA free 40 seats 30 PCs\nB free 45 seats 40 PCs\nC busy 50 seats 48 PCs\nD free 60 seats 0 PCs\nE free 55 seats 52 PCs\nAlready rejected: {'A': ['10 seats short', '20 PCs short'], 'B': ['5 seats short', '10 PCs short']}\nSelect the most promising room to inspect next.",
+        "allowed": [
+          "D",
+          "E"
+        ],
+        "answer": "D",
+        "seed": 219,
+        "tokens": 167
+      },
+      {
+        "prompt": "Lab policy: each student needs a seat and a working PC. Only free rooms qualify. Choose fewest spare seats, then earliest ID.\nRequest: lab for 50 students. N means none feasible.\nA free 40 seats 30 PCs\nB free 45 seats 40 PCs\nC busy 50 seats 48 PCs\nD free 60 seats 0 PCs\nE free 55 seats 52 PCs\nAlready rejected: {'A': ['10 seats short', '20 PCs short'], 'B': ['5 seats short', '10 PCs short'], 'D': ['50 PCs short']}\nSelect the most promising room to inspect next.",
+        "allowed": [
+          "E"
+        ],
+        "answer": "E",
+        "seed": 320,
+        "tokens": 175
+      }
+    ],
+    "tokens": 637
+  },
+  {
+    "request": {
+      "title": "Capacity pressure",
+      "size": 50,
+      "lab": true,
+      "close": "",
+      "rooms": [
+        {
+          "id": "A",
+          "name": "Lab 1",
+          "seats": 40,
+          "pcs": 30,
+          "open": true
+        },
+        {
+          "id": "B",
+          "name": "Lab 2",
+          "seats": 45,
+          "pcs": 40,
+          "open": true
+        },
+        {
+          "id": "C",
+          "name": "Lab 3",
+          "seats": 50,
+          "pcs": 48,
+          "open": false
+        },
+        {
+          "id": "D",
+          "name": "Hall 101",
+          "seats": 60,
+          "pcs": 0,
+          "open": true
+        },
+        {
+          "id": "E",
+          "name": "Lab 4",
+          "seats": 55,
+          "pcs": 52,
+          "open": true
+        }
+      ]
+    },
+    "method": "ReAct",
+    "choice": "E",
+    "valid": true,
+    "result": "Lab 4 reserved",
+    "seconds": 0.6357,
+    "seed": 17,
+    "events": [
+      {
+        "sender": "Resource",
+        "to": "Board",
+        "text": "11:00 snapshot · Free rooms: A, B, D, E. Inventory published to shared state.",
+        "kind": "Observe",
+        "room": "",
+        "excluded": []
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Board",
+        "text": "Lab policy: each student needs a seat and a working PC. Only free rooms qualify. Choose fewest spare seats, then earliest ID.",
+        "kind": "Retrieve",
+        "room": "",
+        "excluded": []
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Resource",
+        "text": "Prior episode flagged A. Verify before proposing it.",
+        "kind": "Recall",
+        "room": "A",
+        "excluded": []
+      },
+      {
+        "sender": "Resource",
+        "to": "Evaluator",
+        "text": "A is free · 40 seats · 30 working PCs.",
+        "kind": "Observe",
+        "room": "A",
+        "excluded": []
+      },
+      {
+        "sender": "Evaluator",
+        "to": "Scheduler",
+        "text": "Reject A · 10 seats short, 20 PCs short. Store for this run.",
+        "kind": "Reject",
+        "room": "A",
+        "excluded": [
+          "A"
+        ]
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Resource",
+        "text": "Prior episode flagged B. Verify before proposing it.",
+        "kind": "Recall",
+        "room": "B",
+        "excluded": [
+          "A"
+        ]
+      },
+      {
+        "sender": "Resource",
+        "to": "Evaluator",
+        "text": "B is free · 45 seats · 40 working PCs.",
+        "kind": "Observe",
+        "room": "B",
+        "excluded": [
+          "A"
+        ]
+      },
+      {
+        "sender": "Evaluator",
+        "to": "Scheduler",
+        "text": "Reject B · 5 seats short, 10 PCs short. Store for this run.",
+        "kind": "Reject",
+        "room": "B",
+        "excluded": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Resource",
+        "text": "Prior episode flagged D. Verify before proposing it.",
+        "kind": "Recall",
+        "room": "D",
+        "excluded": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "sender": "Resource",
+        "to": "Evaluator",
+        "text": "D is free · 60 seats · 0 working PCs.",
+        "kind": "Observe",
+        "room": "D",
+        "excluded": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "sender": "Evaluator",
+        "to": "Scheduler",
+        "text": "Reject D · 50 PCs short. Store for this run.",
+        "kind": "Reject",
+        "room": "D",
+        "excluded": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Resource",
+        "text": "Cycle 1 · Propose E and request a live check.",
+        "kind": "Act",
+        "room": "E",
+        "excluded": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "sender": "Resource",
+        "to": "Evaluator",
+        "text": "E is free · 55 seats · 52 working PCs.",
+        "kind": "Observe",
+        "room": "E",
+        "excluded": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "sender": "Evaluator",
+        "to": "Scheduler",
+        "text": "E passes all hard constraints.",
+        "kind": "Accept",
+        "room": "E",
+        "excluded": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "sender": "Resource",
+        "to": "Board",
+        "text": "E reserved for 11:00. The shared calendar now shows it as occupied.",
+        "kind": "Book",
+        "room": "E",
+        "excluded": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Board",
+        "text": "Lab 4 reserved · End of run.",
+        "kind": "Stop",
+        "room": "E",
+        "excluded": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "sender": "Scheduler",
+        "to": "Board",
+        "text": "Episode saved with 3 room warning(s).",
+        "kind": "Save",
+        "room": "",
+        "excluded": [
+          "A",
+          "B",
+          "D"
+        ]
+      }
+    ],
+    "episode": {
+      "size": 50,
+      "lab": true,
+      "method": "ReAct",
+      "result": "Lab 4 reserved",
+      "flags": {
+        "A": [
+          "10 seats short",
+          "20 PCs short"
+        ],
+        "B": [
+          "5 seats short",
+          "10 PCs short"
+        ],
+        "D": [
+          "50 PCs short"
+        ]
+      },
+      "choice": "E"
+    },
+    "steps": 17,
+    "calls": [
+      {
+        "prompt": "Lab policy: each student needs a seat and a working PC. Only free rooms qualify. Choose fewest spare seats, then earliest ID.\nRequest: lab for 50 students. N means none feasible.\nA free 40 seats 30 PCs\nB free 45 seats 40 PCs\nC busy 50 seats 48 PCs\nD free 60 seats 0 PCs\nE free 55 seats 52 PCs\nAlready rejected: {'A': ['10 seats short', '20 PCs short'], 'B': ['5 seats short', '10 PCs short'], 'D': ['50 PCs short']}\nSelect the most promising room to inspect next.",
+        "allowed": [
+          "E"
+        ],
+        "answer": "E",
+        "seed": 17,
+        "tokens": 175
+      }
+    ],
+    "tokens": 175
+  }
+]

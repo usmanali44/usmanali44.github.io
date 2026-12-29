@@ -1,0 +1,1769 @@
+{
+  "note": "Synthetic outcomes; untrained baseline; evaluation episode 1",
+  "cases": [
+    {
+      "scenario": {
+        "id": "normal",
+        "name": "A clear run",
+        "routes": [
+          {
+            "id": "A",
+            "name": "Market Street",
+            "distance": 4.0,
+            "base_time": 12.0,
+            "cost": 80.0,
+            "traffic": "light",
+            "rain_delay": 9.0,
+            "exposure": 0.9,
+            "peak_delay": 6.0,
+            "closed": false
+          },
+          {
+            "id": "B",
+            "name": "Canal Road",
+            "distance": 6.0,
+            "base_time": 16.0,
+            "cost": 110.0,
+            "traffic": "light",
+            "rain_delay": 6.0,
+            "exposure": 0.6,
+            "peak_delay": 3.0,
+            "closed": false
+          },
+          {
+            "id": "C",
+            "name": "Ring Road",
+            "distance": 8.0,
+            "base_time": 26.0,
+            "cost": 95.0,
+            "traffic": "light",
+            "rain_delay": 2.0,
+            "exposure": 0.15,
+            "peak_delay": 1.0,
+            "closed": false
+          }
+        ],
+        "weather": "clear",
+        "urgent": false,
+        "peak_hour": false,
+        "deadline": 45.0,
+        "pickup_time": 5.0
+      },
+      "baseline": [
+        {
+          "agent": "reflex",
+          "route": "A",
+          "predicted": 17.0,
+          "actual": 18.0,
+          "cost": 80.0,
+          "distance": 4.0,
+          "on_time": true,
+          "status": "delivered",
+          "trace": [
+            "Apply a traffic rule to the current observation.",
+            "Nearest open route A has light traffic.",
+            "Otherwise take the nearest open route: A.",
+            "Simulated delivery: 18 min; deadline 45 min; on time."
+          ],
+          "detail": {
+            "route": {
+              "id": "A",
+              "name": "Market Street",
+              "distance": 4.0,
+              "base_time": 12.0,
+              "cost": 80.0,
+              "traffic": "light",
+              "rain_delay": 9.0,
+              "exposure": 0.9,
+              "peak_delay": 6.0,
+              "closed": false
+            },
+            "trace": [
+              "Apply a traffic rule to the current observation.",
+              "Nearest open route A has light traffic.",
+              "Otherwise take the nearest open route: A."
+            ]
+          }
+        },
+        {
+          "agent": "model",
+          "route": "A",
+          "predicted": 17.0,
+          "actual": 18.0,
+          "cost": 80.0,
+          "distance": 4.0,
+          "on_time": true,
+          "status": "delivered",
+          "trace": [
+            "Update internal state. Order status: picked_up.",
+            "Keep the last known value when a reading is missing.",
+            "Nearest open route A has light traffic.",
+            "Otherwise take the nearest open route: A.",
+            "Simulated delivery: 18 min; deadline 45 min; on time."
+          ],
+          "detail": {
+            "route": {
+              "id": "A",
+              "name": "Market Street",
+              "distance": 4.0,
+              "base_time": 12.0,
+              "cost": 80.0,
+              "traffic": "light",
+              "rain_delay": 9.0,
+              "exposure": 0.9,
+              "peak_delay": 6.0,
+              "closed": false
+            },
+            "trace": [
+              "Update internal state. Order status: picked_up.",
+              "Keep the last known value when a reading is missing.",
+              "Nearest open route A has light traffic.",
+              "Otherwise take the nearest open route: A."
+            ],
+            "state": {
+              "routes": {
+                "A": {
+                  "id": "A",
+                  "name": "Market Street",
+                  "distance": 4.0,
+                  "base_time": 12.0,
+                  "cost": 80.0,
+                  "traffic": "light",
+                  "rain_delay": 9.0,
+                  "exposure": 0.9,
+                  "peak_delay": 6.0,
+                  "closed": false
+                },
+                "B": {
+                  "id": "B",
+                  "name": "Canal Road",
+                  "distance": 6.0,
+                  "base_time": 16.0,
+                  "cost": 110.0,
+                  "traffic": "light",
+                  "rain_delay": 6.0,
+                  "exposure": 0.6,
+                  "peak_delay": 3.0,
+                  "closed": false
+                },
+                "C": {
+                  "id": "C",
+                  "name": "Ring Road",
+                  "distance": 8.0,
+                  "base_time": 26.0,
+                  "cost": 95.0,
+                  "traffic": "light",
+                  "rain_delay": 2.0,
+                  "exposure": 0.15,
+                  "peak_delay": 1.0,
+                  "closed": false
+                }
+              },
+              "weather": "clear",
+              "order_status": "picked_up",
+              "current_route": "A"
+            }
+          }
+        },
+        {
+          "agent": "goal",
+          "route": "A",
+          "predicted": 17.0,
+          "actual": 18.0,
+          "cost": 80.0,
+          "distance": 4.0,
+          "on_time": true,
+          "status": "delivered",
+          "trace": [
+            "Goal: deliver within 45 minutes.",
+            "Plan via A: pickup, travel, deliver, confirm. ETA 17 min: feasible.",
+            "Accept the first feasible plan in distance order.",
+            "Simulated delivery: 18 min; deadline 45 min; on time."
+          ],
+          "detail": {
+            "route": {
+              "id": "A",
+              "name": "Market Street",
+              "distance": 4.0,
+              "base_time": 12.0,
+              "cost": 80.0,
+              "traffic": "light",
+              "rain_delay": 9.0,
+              "exposure": 0.9,
+              "peak_delay": 6.0,
+              "closed": false
+            },
+            "trace": [
+              "Goal: deliver within 45 minutes.",
+              "Plan via A: pickup, travel, deliver, confirm. ETA 17 min: feasible.",
+              "Accept the first feasible plan in distance order."
+            ],
+            "feasible": true
+          }
+        },
+        {
+          "agent": "utility",
+          "route": "A",
+          "predicted": 17.0,
+          "actual": 18.0,
+          "cost": 80.0,
+          "distance": 4.0,
+          "on_time": true,
+          "status": "delivered",
+          "trace": [
+            "Compare utility: time 45%, distance 15%, traffic 20%, cost 20%.",
+            "Normalize time, distance, and cost by the largest value among open routes.",
+            "Route A: utility 53.28/100, ETA 17 min.",
+            "Route B: utility 38.27/100, ETA 21 min.",
+            "Route C: utility 22.73/100, ETA 31 min.",
+            "Simulated delivery: 18 min; deadline 45 min; on time."
+          ],
+          "detail": {
+            "route": {
+              "id": "A",
+              "name": "Market Street",
+              "distance": 4.0,
+              "base_time": 12.0,
+              "cost": 80.0,
+              "traffic": "light",
+              "rain_delay": 9.0,
+              "exposure": 0.9,
+              "peak_delay": 6.0,
+              "closed": false
+            },
+            "trace": [
+              "Compare utility: time 45%, distance 15%, traffic 20%, cost 20%.",
+              "Normalize time, distance, and cost by the largest value among open routes.",
+              "Route A: utility 53.28/100, ETA 17 min.",
+              "Route B: utility 38.27/100, ETA 21 min.",
+              "Route C: utility 22.73/100, ETA 31 min."
+            ],
+            "scores": [
+              {
+                "route": "A",
+                "score": 53.28,
+                "eta": 17.0
+              },
+              {
+                "route": "B",
+                "score": 38.27,
+                "eta": 21.0
+              },
+              {
+                "route": "C",
+                "score": 22.73,
+                "eta": 31.0
+              }
+            ]
+          }
+        },
+        {
+          "agent": "learning",
+          "route": "A",
+          "predicted": 17.0,
+          "actual": 18.0,
+          "cost": 80.0,
+          "distance": 4.0,
+          "on_time": true,
+          "status": "delivered",
+          "trace": [
+            "Use public ETA plus the mean error learned from past deliveries in this route context.",
+            "Route A: 0 trips, correction +0 min, predicted 17 min.",
+            "Route B: 0 trips, correction +0 min, predicted 21 min.",
+            "Route C: 0 trips, correction +0 min, predicted 31 min.",
+            "Simulated delivery: 18 min; deadline 45 min; on time."
+          ],
+          "detail": {
+            "route": {
+              "id": "A",
+              "name": "Market Street",
+              "distance": 4.0,
+              "base_time": 12.0,
+              "cost": 80.0,
+              "traffic": "light",
+              "rain_delay": 9.0,
+              "exposure": 0.9,
+              "peak_delay": 6.0,
+              "closed": false
+            },
+            "trace": [
+              "Use public ETA plus the mean error learned from past deliveries in this route context.",
+              "Route A: 0 trips, correction +0 min, predicted 17 min.",
+              "Route B: 0 trips, correction +0 min, predicted 21 min.",
+              "Route C: 0 trips, correction +0 min, predicted 31 min."
+            ],
+            "scores": [
+              {
+                "route": "A",
+                "eta": 17.0,
+                "count": 0,
+                "correction": 0
+              },
+              {
+                "route": "B",
+                "eta": 21.0,
+                "count": 0,
+                "correction": 0
+              },
+              {
+                "route": "C",
+                "eta": 31.0,
+                "count": 0,
+                "correction": 0
+              }
+            ],
+            "predicted": 17.0
+          }
+        },
+        {
+          "agent": "hierarchical",
+          "route": "A",
+          "predicted": 17.0,
+          "actual": 18.0,
+          "cost": 80.0,
+          "distance": 4.0,
+          "on_time": true,
+          "status": "delivered",
+          "trace": [
+            "Accept order: Task finished. Order state: accepted.",
+            "Choose route: Choose route A using the smallest public ETA.",
+            "Pick up food: Task finished. Order state: picked_up.",
+            "Deliver order: Task finished. Order state: delivered.",
+            "Confirm delivery: Task finished. Order state: complete.",
+            "Simulated delivery: 18 min; deadline 45 min; on time."
+          ],
+          "detail": {
+            "route": {
+              "id": "A",
+              "name": "Market Street",
+              "distance": 4.0,
+              "base_time": 12.0,
+              "cost": 80.0,
+              "traffic": "light",
+              "rain_delay": 9.0,
+              "exposure": 0.9,
+              "peak_delay": 6.0,
+              "closed": false
+            },
+            "trace": [
+              "Accept order: Task finished. Order state: accepted.",
+              "Choose route: Choose route A using the smallest public ETA.",
+              "Pick up food: Task finished. Order state: picked_up.",
+              "Deliver order: Task finished. Order state: delivered.",
+              "Confirm delivery: Task finished. Order state: complete."
+            ],
+            "tasks": [
+              {
+                "task": "Accept order",
+                "status": "accepted",
+                "detail": "Task finished. Order state: accepted."
+              },
+              {
+                "task": "Choose route",
+                "status": "routed",
+                "detail": "Choose route A using the smallest public ETA."
+              },
+              {
+                "task": "Pick up food",
+                "status": "picked_up",
+                "detail": "Task finished. Order state: picked_up."
+              },
+              {
+                "task": "Deliver order",
+                "status": "delivered",
+                "detail": "Task finished. Order state: delivered."
+              },
+              {
+                "task": "Confirm delivery",
+                "status": "complete",
+                "detail": "Task finished. Order state: complete."
+              }
+            ]
+          }
+        },
+        {
+          "agent": "contextual",
+          "route": "A",
+          "predicted": 17.0,
+          "actual": 18.0,
+          "cost": 80.0,
+          "distance": 4.0,
+          "on_time": true,
+          "status": "delivered",
+          "trace": [
+            "Collect context: clear weather, standard order, off-peak hour.",
+            "Standard order: choose the cheapest remaining road.",
+            "Route A: context-adjusted ETA 17 min, cost Rs 80.",
+            "Route C: context-adjusted ETA 31 min, cost Rs 95.",
+            "Route B: context-adjusted ETA 21 min, cost Rs 110.",
+            "Simulated delivery: 18 min; deadline 45 min; on time."
+          ],
+          "detail": {
+            "route": {
+              "id": "A",
+              "name": "Market Street",
+              "distance": 4.0,
+              "base_time": 12.0,
+              "cost": 80.0,
+              "traffic": "light",
+              "rain_delay": 9.0,
+              "exposure": 0.9,
+              "peak_delay": 6.0,
+              "closed": false
+            },
+            "trace": [
+              "Collect context: clear weather, standard order, off-peak hour.",
+              "Standard order: choose the cheapest remaining road.",
+              "Route A: context-adjusted ETA 17 min, cost Rs 80.",
+              "Route C: context-adjusted ETA 31 min, cost Rs 95.",
+              "Route B: context-adjusted ETA 21 min, cost Rs 110."
+            ],
+            "scores": [
+              {
+                "route": "A",
+                "eta": 17.0,
+                "cost": 80.0,
+                "exposure": 0.9
+              },
+              {
+                "route": "C",
+                "eta": 31.0,
+                "cost": 95.0,
+                "exposure": 0.15
+              },
+              {
+                "route": "B",
+                "eta": 21.0,
+                "cost": 110.0,
+                "exposure": 0.6
+              }
+            ],
+            "predicted": 17.0
+          }
+        }
+      ],
+      "training": [
+        {
+          "route": "A",
+          "public_eta": 17.0,
+          "actual": 17.0,
+          "after": {
+            "eta": 17.0,
+            "count": 1,
+            "correction": 0.0
+          }
+        },
+        {
+          "route": "B",
+          "public_eta": 21.0,
+          "actual": 22.0,
+          "after": {
+            "eta": 22.0,
+            "count": 1,
+            "correction": 1.0
+          }
+        },
+        {
+          "route": "C",
+          "public_eta": 31.0,
+          "actual": 30.0,
+          "after": {
+            "eta": 30.0,
+            "count": 1,
+            "correction": -1.0
+          }
+        },
+        {
+          "route": "A",
+          "public_eta": 17.0,
+          "actual": 18.0,
+          "after": {
+            "eta": 17.5,
+            "count": 2,
+            "correction": 0.5
+          }
+        },
+        {
+          "route": "B",
+          "public_eta": 21.0,
+          "actual": 23.0,
+          "after": {
+            "eta": 22.5,
+            "count": 2,
+            "correction": 1.5
+          }
+        },
+        {
+          "route": "C",
+          "public_eta": 31.0,
+          "actual": 31.0,
+          "after": {
+            "eta": 30.5,
+            "count": 2,
+            "correction": -0.5
+          }
+        },
+        {
+          "route": "A",
+          "public_eta": 17.0,
+          "actual": 19.0,
+          "after": {
+            "eta": 18.0,
+            "count": 3,
+            "correction": 1.0
+          }
+        },
+        {
+          "route": "B",
+          "public_eta": 21.0,
+          "actual": 24.0,
+          "after": {
+            "eta": 23.0,
+            "count": 3,
+            "correction": 2.0
+          }
+        },
+        {
+          "route": "C",
+          "public_eta": 31.0,
+          "actual": 32.0,
+          "after": {
+            "eta": 31.0,
+            "count": 3,
+            "correction": 0.0
+          }
+        }
+      ],
+      "trained_learning": {
+        "agent": "learning",
+        "route": "A",
+        "predicted": 18.0,
+        "actual": 18.0,
+        "cost": 80.0,
+        "distance": 4.0,
+        "on_time": true,
+        "status": "delivered",
+        "trace": [
+          "Use public ETA plus the mean error learned from past deliveries in this route context.",
+          "Route A: 3 trips, correction +1 min, predicted 18 min.",
+          "Route B: 3 trips, correction +2 min, predicted 23 min.",
+          "Route C: 3 trips, correction +0 min, predicted 31 min.",
+          "Simulated delivery: 18 min; deadline 45 min; on time."
+        ],
+        "detail": {
+          "route": {
+            "id": "A",
+            "name": "Market Street",
+            "distance": 4.0,
+            "base_time": 12.0,
+            "cost": 80.0,
+            "traffic": "light",
+            "rain_delay": 9.0,
+            "exposure": 0.9,
+            "peak_delay": 6.0,
+            "closed": false
+          },
+          "trace": [
+            "Use public ETA plus the mean error learned from past deliveries in this route context.",
+            "Route A: 3 trips, correction +1 min, predicted 18 min.",
+            "Route B: 3 trips, correction +2 min, predicted 23 min.",
+            "Route C: 3 trips, correction +0 min, predicted 31 min."
+          ],
+          "scores": [
+            {
+              "route": "A",
+              "eta": 18.0,
+              "count": 3,
+              "correction": 1.0
+            },
+            {
+              "route": "B",
+              "eta": 23.0,
+              "count": 3,
+              "correction": 2.0
+            },
+            {
+              "route": "C",
+              "eta": 31.0,
+              "count": 3,
+              "correction": 0.0
+            }
+          ],
+          "predicted": 18.0
+        }
+      }
+    },
+    {
+      "scenario": {
+        "id": "traffic",
+        "name": "The traffic detour",
+        "routes": [
+          {
+            "id": "A",
+            "name": "Market Street",
+            "distance": 4.0,
+            "base_time": 12.0,
+            "cost": 80.0,
+            "traffic": "heavy",
+            "rain_delay": 9.0,
+            "exposure": 0.9,
+            "peak_delay": 6.0,
+            "closed": false
+          },
+          {
+            "id": "B",
+            "name": "Canal Road",
+            "distance": 6.0,
+            "base_time": 16.0,
+            "cost": 110.0,
+            "traffic": "moderate",
+            "rain_delay": 6.0,
+            "exposure": 0.6,
+            "peak_delay": 3.0,
+            "closed": false
+          },
+          {
+            "id": "C",
+            "name": "Ring Road",
+            "distance": 8.0,
+            "base_time": 26.0,
+            "cost": 95.0,
+            "traffic": "light",
+            "rain_delay": 2.0,
+            "exposure": 0.15,
+            "peak_delay": 1.0,
+            "closed": false
+          }
+        ],
+        "weather": "clear",
+        "urgent": false,
+        "peak_hour": false,
+        "deadline": 40.0,
+        "pickup_time": 5.0
+      },
+      "baseline": [
+        {
+          "agent": "reflex",
+          "route": "B",
+          "predicted": 25.0,
+          "actual": 27.0,
+          "cost": 110.0,
+          "distance": 6.0,
+          "on_time": true,
+          "status": "delivered",
+          "trace": [
+            "Apply a traffic rule to the current observation.",
+            "Nearest open route A has heavy traffic.",
+            "IF the nearest road is busy, THEN use the nearest non-heavy alternative: B.",
+            "Simulated delivery: 27 min; deadline 40 min; on time."
+          ],
+          "detail": {
+            "route": {
+              "id": "B",
+              "name": "Canal Road",
+              "distance": 6.0,
+              "base_time": 16.0,
+              "cost": 110.0,
+              "traffic": "moderate",
+              "rain_delay": 6.0,
+              "exposure": 0.6,
+              "peak_delay": 3.0,
+              "closed": false
+            },
+            "trace": [
+              "Apply a traffic rule to the current observation.",
+              "Nearest open route A has heavy traffic.",
+              "IF the nearest road is busy, THEN use the nearest non-heavy alternative: B."
+            ]
+          }
+        },
+        {
+          "agent": "model",
+          "route": "B",
+          "predicted": 25.0,
+          "actual": 27.0,
+          "cost": 110.0,
+          "distance": 6.0,
+          "on_time": true,
+          "status": "delivered",
+          "trace": [
+            "Update internal state. Order status: picked_up.",
+            "Keep the last known value when a reading is missing.",
+            "Nearest open route A has heavy traffic.",
+            "IF the nearest road is busy, THEN use the nearest non-heavy alternative: B.",
+            "Simulated delivery: 27 min; deadline 40 min; on time."
+          ],
+          "detail": {
+            "route": {
+              "id": "B",
+              "name": "Canal Road",
+              "distance": 6.0,
+              "base_time": 16.0,
+              "cost": 110.0,
+              "traffic": "moderate",
+              "rain_delay": 6.0,
+              "exposure": 0.6,
+              "peak_delay": 3.0,
+              "closed": false
+            },
+            "trace": [
+              "Update internal state. Order status: picked_up.",
+              "Keep the last known value when a reading is missing.",
+              "Nearest open route A has heavy traffic.",
+              "IF the nearest road is busy, THEN use the nearest non-heavy alternative: B."
+            ],
+            "state": {
+              "routes": {
+                "A": {
+                  "id": "A",
+                  "name": "Market Street",
+                  "distance": 4.0,
+                  "base_time": 12.0,
+                  "cost": 80.0,
+                  "traffic": "heavy",
+                  "rain_delay": 9.0,
+                  "exposure": 0.9,
+                  "peak_delay": 6.0,
+                  "closed": false
+                },
+                "B": {
+                  "id": "B",
+                  "name": "Canal Road",
+                  "distance": 6.0,
+                  "base_time": 16.0,
+                  "cost": 110.0,
+                  "traffic": "moderate",
+                  "rain_delay": 6.0,
+                  "exposure": 0.6,
+                  "peak_delay": 3.0,
+                  "closed": false
+                },
+                "C": {
+                  "id": "C",
+                  "name": "Ring Road",
+                  "distance": 8.0,
+                  "base_time": 26.0,
+                  "cost": 95.0,
+                  "traffic": "light",
+                  "rain_delay": 2.0,
+                  "exposure": 0.15,
+                  "peak_delay": 1.0,
+                  "closed": false
+                }
+              },
+              "weather": "clear",
+              "order_status": "picked_up",
+              "current_route": "B"
+            }
+          }
+        },
+        {
+          "agent": "goal",
+          "route": "A",
+          "predicted": 35.0,
+          "actual": 36.0,
+          "cost": 80.0,
+          "distance": 4.0,
+          "on_time": true,
+          "status": "delivered",
+          "trace": [
+            "Goal: deliver within 40 minutes.",
+            "Plan via A: pickup, travel, deliver, confirm. ETA 35 min: feasible.",
+            "Accept the first feasible plan in distance order.",
+            "Simulated delivery: 36 min; deadline 40 min; on time."
+          ],
+          "detail": {
+            "route": {
+              "id": "A",
+              "name": "Market Street",
+              "distance": 4.0,
+              "base_time": 12.0,
+              "cost": 80.0,
+              "traffic": "heavy",
+              "rain_delay": 9.0,
+              "exposure": 0.9,
+              "peak_delay": 6.0,
+              "closed": false
+            },
+            "trace": [
+              "Goal: deliver within 40 minutes.",
+              "Plan via A: pickup, travel, deliver, confirm. ETA 35 min: feasible.",
+              "Accept the first feasible plan in distance order."
+            ],
+            "feasible": true
+          }
+        },
+        {
+          "agent": "utility",
+          "route": "B",
+          "predicted": 25.0,
+          "actual": 27.0,
+          "cost": 110.0,
+          "distance": 6.0,
+          "on_time": true,
+          "status": "delivered",
+          "trace": [
+            "Compare utility: time 45%, distance 15%, traffic 20%, cost 20%.",
+            "Normalize time, distance, and cost by the largest value among open routes.",
+            "Route B: utility 32.16/100, ETA 25 min.",
+            "Route C: utility 27.87/100, ETA 31 min.",
+            "Route A: utility 12.95/100, ETA 35 min.",
+            "Simulated delivery: 27 min; deadline 40 min; on time."
+          ],
+          "detail": {
+            "route": {
+              "id": "B",
+              "name": "Canal Road",
+              "distance": 6.0,
+              "base_time": 16.0,
+              "cost": 110.0,
+              "traffic": "moderate",
+              "rain_delay": 6.0,
+              "exposure": 0.6,
+              "peak_delay": 3.0,
+              "closed": false
+            },
+            "trace": [
+              "Compare utility: time 45%, distance 15%, traffic 20%, cost 20%.",
+              "Normalize time, distance, and cost by the largest value among open routes.",
+              "Route B: utility 32.16/100, ETA 25 min.",
+              "Route C: utility 27.87/100, ETA 31 min.",
+              "Route A: utility 12.95/100, ETA 35 min."
+            ],
+            "scores": [
+              {
+                "route": "B",
+                "score": 32.16,
+                "eta": 25.0
+              },
+              {
+                "route": "C",
+                "score": 27.87,
+                "eta": 31.0
+              },
+              {
+                "route": "A",
+                "score": 12.95,
+                "eta": 35.0
+              }
+            ]
+          }
+        },
+        {
+          "agent": "learning",
+          "route": "B",
+          "predicted": 25.0,
+          "actual": 27.0,
+          "cost": 110.0,
+          "distance": 6.0,
+          "on_time": true,
+          "status": "delivered",
+          "trace": [
+            "Use public ETA plus the mean error learned from past deliveries in this route context.",
+            "Route B: 0 trips, correction +0 min, predicted 25 min.",
+            "Route C: 0 trips, correction +0 min, predicted 31 min.",
+            "Route A: 0 trips, correction +0 min, predicted 35 min.",
+            "Simulated delivery: 27 min; deadline 40 min; on time."
+          ],
+          "detail": {
+            "route": {
+              "id": "B",
+              "name": "Canal Road",
+              "distance": 6.0,
+              "base_time": 16.0,
+              "cost": 110.0,
+              "traffic": "moderate",
+              "rain_delay": 6.0,
+              "exposure": 0.6,
+              "peak_delay": 3.0,
+              "closed": false
+            },
+            "trace": [
+              "Use public ETA plus the mean error learned from past deliveries in this route context.",
+              "Route B: 0 trips, correction +0 min, predicted 25 min.",
+              "Route C: 0 trips, correction +0 min, predicted 31 min.",
+              "Route A: 0 trips, correction +0 min, predicted 35 min."
+            ],
+            "scores": [
+              {
+                "route": "B",
+                "eta": 25.0,
+                "count": 0,
+                "correction": 0
+              },
+              {
+                "route": "C",
+                "eta": 31.0,
+                "count": 0,
+                "correction": 0
+              },
+              {
+                "route": "A",
+                "eta": 35.0,
+                "count": 0,
+                "correction": 0
+              }
+            ],
+            "predicted": 25.0
+          }
+        },
+        {
+          "agent": "hierarchical",
+          "route": "B",
+          "predicted": 25.0,
+          "actual": 27.0,
+          "cost": 110.0,
+          "distance": 6.0,
+          "on_time": true,
+          "status": "delivered",
+          "trace": [
+            "Accept order: Task finished. Order state: accepted.",
+            "Choose route: Choose route B using the smallest public ETA.",
+            "Pick up food: Task finished. Order state: picked_up.",
+            "Deliver order: Task finished. Order state: delivered.",
+            "Confirm delivery: Task finished. Order state: complete.",
+            "Simulated delivery: 27 min; deadline 40 min; on time."
+          ],
+          "detail": {
+            "route": {
+              "id": "B",
+              "name": "Canal Road",
+              "distance": 6.0,
+              "base_time": 16.0,
+              "cost": 110.0,
+              "traffic": "moderate",
+              "rain_delay": 6.0,
+              "exposure": 0.6,
+              "peak_delay": 3.0,
+              "closed": false
+            },
+            "trace": [
+              "Accept order: Task finished. Order state: accepted.",
+              "Choose route: Choose route B using the smallest public ETA.",
+              "Pick up food: Task finished. Order state: picked_up.",
+              "Deliver order: Task finished. Order state: delivered.",
+              "Confirm delivery: Task finished. Order state: complete."
+            ],
+            "tasks": [
+              {
+                "task": "Accept order",
+                "status": "accepted",
+                "detail": "Task finished. Order state: accepted."
+              },
+              {
+                "task": "Choose route",
+                "status": "routed",
+                "detail": "Choose route B using the smallest public ETA."
+              },
+              {
+                "task": "Pick up food",
+                "status": "picked_up",
+                "detail": "Task finished. Order state: picked_up."
+              },
+              {
+                "task": "Deliver order",
+                "status": "delivered",
+                "detail": "Task finished. Order state: delivered."
+              },
+              {
+                "task": "Confirm delivery",
+                "status": "complete",
+                "detail": "Task finished. Order state: complete."
+              }
+            ]
+          }
+        },
+        {
+          "agent": "contextual",
+          "route": "A",
+          "predicted": 35.0,
+          "actual": 36.0,
+          "cost": 80.0,
+          "distance": 4.0,
+          "on_time": true,
+          "status": "delivered",
+          "trace": [
+            "Collect context: clear weather, standard order, off-peak hour.",
+            "Standard order: choose the cheapest remaining road.",
+            "Route A: context-adjusted ETA 35 min, cost Rs 80.",
+            "Route C: context-adjusted ETA 31 min, cost Rs 95.",
+            "Route B: context-adjusted ETA 25 min, cost Rs 110.",
+            "Simulated delivery: 36 min; deadline 40 min; on time."
+          ],
+          "detail": {
+            "route": {
+              "id": "A",
+              "name": "Market Street",
+              "distance": 4.0,
+              "base_time": 12.0,
+              "cost": 80.0,
+              "traffic": "heavy",
+              "rain_delay": 9.0,
+              "exposure": 0.9,
+              "peak_delay": 6.0,
+              "closed": false
+            },
+            "trace": [
+              "Collect context: clear weather, standard order, off-peak hour.",
+              "Standard order: choose the cheapest remaining road.",
+              "Route A: context-adjusted ETA 35 min, cost Rs 80.",
+              "Route C: context-adjusted ETA 31 min, cost Rs 95.",
+              "Route B: context-adjusted ETA 25 min, cost Rs 110."
+            ],
+            "scores": [
+              {
+                "route": "A",
+                "eta": 35.0,
+                "cost": 80.0,
+                "exposure": 0.9
+              },
+              {
+                "route": "C",
+                "eta": 31.0,
+                "cost": 95.0,
+                "exposure": 0.15
+              },
+              {
+                "route": "B",
+                "eta": 25.0,
+                "cost": 110.0,
+                "exposure": 0.6
+              }
+            ],
+            "predicted": 35.0
+          }
+        }
+      ],
+      "training": [
+        {
+          "route": "A",
+          "public_eta": 35.0,
+          "actual": 35.0,
+          "after": {
+            "eta": 35.0,
+            "count": 1,
+            "correction": 0.0
+          }
+        },
+        {
+          "route": "B",
+          "public_eta": 25.0,
+          "actual": 26.0,
+          "after": {
+            "eta": 26.0,
+            "count": 1,
+            "correction": 1.0
+          }
+        },
+        {
+          "route": "C",
+          "public_eta": 31.0,
+          "actual": 30.0,
+          "after": {
+            "eta": 30.0,
+            "count": 1,
+            "correction": -1.0
+          }
+        },
+        {
+          "route": "A",
+          "public_eta": 35.0,
+          "actual": 36.0,
+          "after": {
+            "eta": 35.5,
+            "count": 2,
+            "correction": 0.5
+          }
+        },
+        {
+          "route": "B",
+          "public_eta": 25.0,
+          "actual": 27.0,
+          "after": {
+            "eta": 26.5,
+            "count": 2,
+            "correction": 1.5
+          }
+        },
+        {
+          "route": "C",
+          "public_eta": 31.0,
+          "actual": 31.0,
+          "after": {
+            "eta": 30.5,
+            "count": 2,
+            "correction": -0.5
+          }
+        },
+        {
+          "route": "A",
+          "public_eta": 35.0,
+          "actual": 37.0,
+          "after": {
+            "eta": 36.0,
+            "count": 3,
+            "correction": 1.0
+          }
+        },
+        {
+          "route": "B",
+          "public_eta": 25.0,
+          "actual": 28.0,
+          "after": {
+            "eta": 27.0,
+            "count": 3,
+            "correction": 2.0
+          }
+        },
+        {
+          "route": "C",
+          "public_eta": 31.0,
+          "actual": 32.0,
+          "after": {
+            "eta": 31.0,
+            "count": 3,
+            "correction": 0.0
+          }
+        }
+      ],
+      "trained_learning": {
+        "agent": "learning",
+        "route": "B",
+        "predicted": 27.0,
+        "actual": 27.0,
+        "cost": 110.0,
+        "distance": 6.0,
+        "on_time": true,
+        "status": "delivered",
+        "trace": [
+          "Use public ETA plus the mean error learned from past deliveries in this route context.",
+          "Route B: 3 trips, correction +2 min, predicted 27 min.",
+          "Route C: 3 trips, correction +0 min, predicted 31 min.",
+          "Route A: 3 trips, correction +1 min, predicted 36 min.",
+          "Simulated delivery: 27 min; deadline 40 min; on time."
+        ],
+        "detail": {
+          "route": {
+            "id": "B",
+            "name": "Canal Road",
+            "distance": 6.0,
+            "base_time": 16.0,
+            "cost": 110.0,
+            "traffic": "moderate",
+            "rain_delay": 6.0,
+            "exposure": 0.6,
+            "peak_delay": 3.0,
+            "closed": false
+          },
+          "trace": [
+            "Use public ETA plus the mean error learned from past deliveries in this route context.",
+            "Route B: 3 trips, correction +2 min, predicted 27 min.",
+            "Route C: 3 trips, correction +0 min, predicted 31 min.",
+            "Route A: 3 trips, correction +1 min, predicted 36 min."
+          ],
+          "scores": [
+            {
+              "route": "B",
+              "eta": 27.0,
+              "count": 3,
+              "correction": 2.0
+            },
+            {
+              "route": "C",
+              "eta": 31.0,
+              "count": 3,
+              "correction": 0.0
+            },
+            {
+              "route": "A",
+              "eta": 36.0,
+              "count": 3,
+              "correction": 1.0
+            }
+          ],
+          "predicted": 27.0
+        }
+      }
+    },
+    {
+      "scenario": {
+        "id": "storm",
+        "name": "Against the clock",
+        "routes": [
+          {
+            "id": "A",
+            "name": "Market Street",
+            "distance": 4.0,
+            "base_time": 12.0,
+            "cost": 80.0,
+            "traffic": "heavy",
+            "rain_delay": 9.0,
+            "exposure": 0.9,
+            "peak_delay": 6.0,
+            "closed": false
+          },
+          {
+            "id": "B",
+            "name": "Canal Road",
+            "distance": 6.0,
+            "base_time": 16.0,
+            "cost": 110.0,
+            "traffic": "moderate",
+            "rain_delay": 6.0,
+            "exposure": 0.6,
+            "peak_delay": 3.0,
+            "closed": false
+          },
+          {
+            "id": "C",
+            "name": "Ring Road",
+            "distance": 8.0,
+            "base_time": 26.0,
+            "cost": 95.0,
+            "traffic": "light",
+            "rain_delay": 2.0,
+            "exposure": 0.15,
+            "peak_delay": 1.0,
+            "closed": false
+          }
+        ],
+        "weather": "rain",
+        "urgent": true,
+        "peak_hour": false,
+        "deadline": 35.0,
+        "pickup_time": 5.0
+      },
+      "baseline": [
+        {
+          "agent": "reflex",
+          "route": "B",
+          "predicted": 31.0,
+          "actual": 39.0,
+          "cost": 110.0,
+          "distance": 6.0,
+          "on_time": false,
+          "status": "delivered",
+          "trace": [
+            "Apply a traffic rule to the current observation.",
+            "Nearest open route A has heavy traffic.",
+            "IF the nearest road is busy, THEN use the nearest non-heavy alternative: B.",
+            "Simulated delivery: 39 min; deadline 35 min; late."
+          ],
+          "detail": {
+            "route": {
+              "id": "B",
+              "name": "Canal Road",
+              "distance": 6.0,
+              "base_time": 16.0,
+              "cost": 110.0,
+              "traffic": "moderate",
+              "rain_delay": 6.0,
+              "exposure": 0.6,
+              "peak_delay": 3.0,
+              "closed": false
+            },
+            "trace": [
+              "Apply a traffic rule to the current observation.",
+              "Nearest open route A has heavy traffic.",
+              "IF the nearest road is busy, THEN use the nearest non-heavy alternative: B."
+            ]
+          }
+        },
+        {
+          "agent": "model",
+          "route": "B",
+          "predicted": 31.0,
+          "actual": 39.0,
+          "cost": 110.0,
+          "distance": 6.0,
+          "on_time": false,
+          "status": "delivered",
+          "trace": [
+            "Update internal state. Order status: picked_up.",
+            "Keep the last known value when a reading is missing.",
+            "Nearest open route A has heavy traffic.",
+            "IF the nearest road is busy, THEN use the nearest non-heavy alternative: B.",
+            "Simulated delivery: 39 min; deadline 35 min; late."
+          ],
+          "detail": {
+            "route": {
+              "id": "B",
+              "name": "Canal Road",
+              "distance": 6.0,
+              "base_time": 16.0,
+              "cost": 110.0,
+              "traffic": "moderate",
+              "rain_delay": 6.0,
+              "exposure": 0.6,
+              "peak_delay": 3.0,
+              "closed": false
+            },
+            "trace": [
+              "Update internal state. Order status: picked_up.",
+              "Keep the last known value when a reading is missing.",
+              "Nearest open route A has heavy traffic.",
+              "IF the nearest road is busy, THEN use the nearest non-heavy alternative: B."
+            ],
+            "state": {
+              "routes": {
+                "A": {
+                  "id": "A",
+                  "name": "Market Street",
+                  "distance": 4.0,
+                  "base_time": 12.0,
+                  "cost": 80.0,
+                  "traffic": "heavy",
+                  "rain_delay": 9.0,
+                  "exposure": 0.9,
+                  "peak_delay": 6.0,
+                  "closed": false
+                },
+                "B": {
+                  "id": "B",
+                  "name": "Canal Road",
+                  "distance": 6.0,
+                  "base_time": 16.0,
+                  "cost": 110.0,
+                  "traffic": "moderate",
+                  "rain_delay": 6.0,
+                  "exposure": 0.6,
+                  "peak_delay": 3.0,
+                  "closed": false
+                },
+                "C": {
+                  "id": "C",
+                  "name": "Ring Road",
+                  "distance": 8.0,
+                  "base_time": 26.0,
+                  "cost": 95.0,
+                  "traffic": "light",
+                  "rain_delay": 2.0,
+                  "exposure": 0.15,
+                  "peak_delay": 1.0,
+                  "closed": false
+                }
+              },
+              "weather": "rain",
+              "order_status": "picked_up",
+              "current_route": "B"
+            }
+          }
+        },
+        {
+          "agent": "goal",
+          "route": "B",
+          "predicted": 31.0,
+          "actual": 39.0,
+          "cost": 110.0,
+          "distance": 6.0,
+          "on_time": false,
+          "status": "delivered",
+          "trace": [
+            "Goal: deliver within 35 minutes.",
+            "Plan via A: pickup, travel, deliver, confirm. ETA 44 min: too slow.",
+            "Plan via B: pickup, travel, deliver, confirm. ETA 31 min: feasible.",
+            "Accept the first feasible plan in distance order.",
+            "Simulated delivery: 39 min; deadline 35 min; late."
+          ],
+          "detail": {
+            "route": {
+              "id": "B",
+              "name": "Canal Road",
+              "distance": 6.0,
+              "base_time": 16.0,
+              "cost": 110.0,
+              "traffic": "moderate",
+              "rain_delay": 6.0,
+              "exposure": 0.6,
+              "peak_delay": 3.0,
+              "closed": false
+            },
+            "trace": [
+              "Goal: deliver within 35 minutes.",
+              "Plan via A: pickup, travel, deliver, confirm. ETA 44 min: too slow.",
+              "Plan via B: pickup, travel, deliver, confirm. ETA 31 min: feasible.",
+              "Accept the first feasible plan in distance order."
+            ],
+            "feasible": true
+          }
+        },
+        {
+          "agent": "utility",
+          "route": "C",
+          "predicted": 33.0,
+          "actual": 34.0,
+          "cost": 95.0,
+          "distance": 8.0,
+          "on_time": true,
+          "status": "delivered",
+          "trace": [
+            "Compare utility: time 45%, distance 15%, traffic 20%, cost 20%.",
+            "Normalize time, distance, and cost by the largest value among open routes.",
+            "Route C: utility 33.98/100, ETA 33 min.",
+            "Route B: utility 32.6/100, ETA 31 min.",
+            "Route A: utility 12.95/100, ETA 44 min.",
+            "Simulated delivery: 34 min; deadline 35 min; on time."
+          ],
+          "detail": {
+            "route": {
+              "id": "C",
+              "name": "Ring Road",
+              "distance": 8.0,
+              "base_time": 26.0,
+              "cost": 95.0,
+              "traffic": "light",
+              "rain_delay": 2.0,
+              "exposure": 0.15,
+              "peak_delay": 1.0,
+              "closed": false
+            },
+            "trace": [
+              "Compare utility: time 45%, distance 15%, traffic 20%, cost 20%.",
+              "Normalize time, distance, and cost by the largest value among open routes.",
+              "Route C: utility 33.98/100, ETA 33 min.",
+              "Route B: utility 32.6/100, ETA 31 min.",
+              "Route A: utility 12.95/100, ETA 44 min."
+            ],
+            "scores": [
+              {
+                "route": "C",
+                "score": 33.98,
+                "eta": 33.0
+              },
+              {
+                "route": "B",
+                "score": 32.6,
+                "eta": 31.0
+              },
+              {
+                "route": "A",
+                "score": 12.95,
+                "eta": 44.0
+              }
+            ]
+          }
+        },
+        {
+          "agent": "learning",
+          "route": "B",
+          "predicted": 31.0,
+          "actual": 39.0,
+          "cost": 110.0,
+          "distance": 6.0,
+          "on_time": false,
+          "status": "delivered",
+          "trace": [
+            "Use public ETA plus the mean error learned from past deliveries in this route context.",
+            "Route B: 0 trips, correction +0 min, predicted 31 min.",
+            "Route C: 0 trips, correction +0 min, predicted 33 min.",
+            "Route A: 0 trips, correction +0 min, predicted 44 min.",
+            "Simulated delivery: 39 min; deadline 35 min; late."
+          ],
+          "detail": {
+            "route": {
+              "id": "B",
+              "name": "Canal Road",
+              "distance": 6.0,
+              "base_time": 16.0,
+              "cost": 110.0,
+              "traffic": "moderate",
+              "rain_delay": 6.0,
+              "exposure": 0.6,
+              "peak_delay": 3.0,
+              "closed": false
+            },
+            "trace": [
+              "Use public ETA plus the mean error learned from past deliveries in this route context.",
+              "Route B: 0 trips, correction +0 min, predicted 31 min.",
+              "Route C: 0 trips, correction +0 min, predicted 33 min.",
+              "Route A: 0 trips, correction +0 min, predicted 44 min."
+            ],
+            "scores": [
+              {
+                "route": "B",
+                "eta": 31.0,
+                "count": 0,
+                "correction": 0
+              },
+              {
+                "route": "C",
+                "eta": 33.0,
+                "count": 0,
+                "correction": 0
+              },
+              {
+                "route": "A",
+                "eta": 44.0,
+                "count": 0,
+                "correction": 0
+              }
+            ],
+            "predicted": 31.0
+          }
+        },
+        {
+          "agent": "hierarchical",
+          "route": "B",
+          "predicted": 31.0,
+          "actual": 39.0,
+          "cost": 110.0,
+          "distance": 6.0,
+          "on_time": false,
+          "status": "delivered",
+          "trace": [
+            "Accept order: Task finished. Order state: accepted.",
+            "Choose route: Choose route B using the smallest public ETA.",
+            "Pick up food: Task finished. Order state: picked_up.",
+            "Deliver order: Task finished. Order state: delivered.",
+            "Confirm delivery: Task finished. Order state: complete.",
+            "Simulated delivery: 39 min; deadline 35 min; late."
+          ],
+          "detail": {
+            "route": {
+              "id": "B",
+              "name": "Canal Road",
+              "distance": 6.0,
+              "base_time": 16.0,
+              "cost": 110.0,
+              "traffic": "moderate",
+              "rain_delay": 6.0,
+              "exposure": 0.6,
+              "peak_delay": 3.0,
+              "closed": false
+            },
+            "trace": [
+              "Accept order: Task finished. Order state: accepted.",
+              "Choose route: Choose route B using the smallest public ETA.",
+              "Pick up food: Task finished. Order state: picked_up.",
+              "Deliver order: Task finished. Order state: delivered.",
+              "Confirm delivery: Task finished. Order state: complete."
+            ],
+            "tasks": [
+              {
+                "task": "Accept order",
+                "status": "accepted",
+                "detail": "Task finished. Order state: accepted."
+              },
+              {
+                "task": "Choose route",
+                "status": "routed",
+                "detail": "Choose route B using the smallest public ETA."
+              },
+              {
+                "task": "Pick up food",
+                "status": "picked_up",
+                "detail": "Task finished. Order state: picked_up."
+              },
+              {
+                "task": "Deliver order",
+                "status": "delivered",
+                "detail": "Task finished. Order state: delivered."
+              },
+              {
+                "task": "Confirm delivery",
+                "status": "complete",
+                "detail": "Task finished. Order state: complete."
+              }
+            ]
+          }
+        },
+        {
+          "agent": "contextual",
+          "route": "C",
+          "predicted": 33.0,
+          "actual": 34.0,
+          "cost": 95.0,
+          "distance": 8.0,
+          "on_time": true,
+          "status": "delivered",
+          "trace": [
+            "Collect context: rain weather, urgent order, off-peak hour.",
+            "Rain rule: prefer roads with exposure at most 0.35.",
+            "Urgent order: choose the quickest remaining road.",
+            "Route C: context-adjusted ETA 33 min, cost Rs 95.",
+            "Simulated delivery: 34 min; deadline 35 min; on time."
+          ],
+          "detail": {
+            "route": {
+              "id": "C",
+              "name": "Ring Road",
+              "distance": 8.0,
+              "base_time": 26.0,
+              "cost": 95.0,
+              "traffic": "light",
+              "rain_delay": 2.0,
+              "exposure": 0.15,
+              "peak_delay": 1.0,
+              "closed": false
+            },
+            "trace": [
+              "Collect context: rain weather, urgent order, off-peak hour.",
+              "Rain rule: prefer roads with exposure at most 0.35.",
+              "Urgent order: choose the quickest remaining road.",
+              "Route C: context-adjusted ETA 33 min, cost Rs 95."
+            ],
+            "scores": [
+              {
+                "route": "C",
+                "eta": 33.0,
+                "cost": 95.0,
+                "exposure": 0.15
+              }
+            ],
+            "predicted": 33.0
+          }
+        }
+      ],
+      "training": [
+        {
+          "route": "A",
+          "public_eta": 44.0,
+          "actual": 46.0,
+          "after": {
+            "eta": 46.0,
+            "count": 1,
+            "correction": 2.0
+          }
+        },
+        {
+          "route": "B",
+          "public_eta": 31.0,
+          "actual": 38.0,
+          "after": {
+            "eta": 38.0,
+            "count": 1,
+            "correction": 7.0
+          }
+        },
+        {
+          "route": "C",
+          "public_eta": 33.0,
+          "actual": 33.0,
+          "after": {
+            "eta": 33.0,
+            "count": 1,
+            "correction": 0.0
+          }
+        },
+        {
+          "route": "A",
+          "public_eta": 44.0,
+          "actual": 47.0,
+          "after": {
+            "eta": 46.5,
+            "count": 2,
+            "correction": 2.5
+          }
+        },
+        {
+          "route": "B",
+          "public_eta": 31.0,
+          "actual": 39.0,
+          "after": {
+            "eta": 38.5,
+            "count": 2,
+            "correction": 7.5
+          }
+        },
+        {
+          "route": "C",
+          "public_eta": 33.0,
+          "actual": 34.0,
+          "after": {
+            "eta": 33.5,
+            "count": 2,
+            "correction": 0.5
+          }
+        },
+        {
+          "route": "A",
+          "public_eta": 44.0,
+          "actual": 48.0,
+          "after": {
+            "eta": 47.0,
+            "count": 3,
+            "correction": 3.0
+          }
+        },
+        {
+          "route": "B",
+          "public_eta": 31.0,
+          "actual": 40.0,
+          "after": {
+            "eta": 39.0,
+            "count": 3,
+            "correction": 8.0
+          }
+        },
+        {
+          "route": "C",
+          "public_eta": 33.0,
+          "actual": 35.0,
+          "after": {
+            "eta": 34.0,
+            "count": 3,
+            "correction": 1.0
+          }
+        }
+      ],
+      "trained_learning": {
+        "agent": "learning",
+        "route": "C",
+        "predicted": 34.0,
+        "actual": 34.0,
+        "cost": 95.0,
+        "distance": 8.0,
+        "on_time": true,
+        "status": "delivered",
+        "trace": [
+          "Use public ETA plus the mean error learned from past deliveries in this route context.",
+          "Route C: 3 trips, correction +1 min, predicted 34 min.",
+          "Route B: 3 trips, correction +8 min, predicted 39 min.",
+          "Route A: 3 trips, correction +3 min, predicted 47 min.",
+          "Simulated delivery: 34 min; deadline 35 min; on time."
+        ],
+        "detail": {
+          "route": {
+            "id": "C",
+            "name": "Ring Road",
+            "distance": 8.0,
+            "base_time": 26.0,
+            "cost": 95.0,
+            "traffic": "light",
+            "rain_delay": 2.0,
+            "exposure": 0.15,
+            "peak_delay": 1.0,
+            "closed": false
+          },
+          "trace": [
+            "Use public ETA plus the mean error learned from past deliveries in this route context.",
+            "Route C: 3 trips, correction +1 min, predicted 34 min.",
+            "Route B: 3 trips, correction +8 min, predicted 39 min.",
+            "Route A: 3 trips, correction +3 min, predicted 47 min."
+          ],
+          "scores": [
+            {
+              "route": "C",
+              "eta": 34.0,
+              "count": 3,
+              "correction": 1.0
+            },
+            {
+              "route": "B",
+              "eta": 39.0,
+              "count": 3,
+              "correction": 8.0
+            },
+            {
+              "route": "A",
+              "eta": 47.0,
+              "count": 3,
+              "correction": 3.0
+            }
+          ],
+          "predicted": 34.0
+        }
+      }
+    }
+  ]
+}

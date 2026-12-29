@@ -1,0 +1,25 @@
+Scenario,Agent,Route,Predicted min,Simulated min,Cost Rs,On time,Experience
+A clear run,reflex,A,17.0,18.0,80.0,True,Untrained baseline
+A clear run,model,A,17.0,18.0,80.0,True,Untrained baseline
+A clear run,goal,A,17.0,18.0,80.0,True,Untrained baseline
+A clear run,utility,A,17.0,18.0,80.0,True,Untrained baseline
+A clear run,learning,A,17.0,18.0,80.0,True,Untrained baseline
+A clear run,hierarchical,A,17.0,18.0,80.0,True,Untrained baseline
+A clear run,contextual,A,17.0,18.0,80.0,True,Untrained baseline
+A clear run,learning,A,18.0,18.0,80.0,True,3 trips per route
+The traffic detour,reflex,B,25.0,27.0,110.0,True,Untrained baseline
+The traffic detour,model,B,25.0,27.0,110.0,True,Untrained baseline
+The traffic detour,goal,A,35.0,36.0,80.0,True,Untrained baseline
+The traffic detour,utility,B,25.0,27.0,110.0,True,Untrained baseline
+The traffic detour,learning,B,25.0,27.0,110.0,True,Untrained baseline
+The traffic detour,hierarchical,B,25.0,27.0,110.0,True,Untrained baseline
+The traffic detour,contextual,A,35.0,36.0,80.0,True,Untrained baseline
+The traffic detour,learning,B,27.0,27.0,110.0,True,3 trips per route
+Against the clock,reflex,B,31.0,39.0,110.0,False,Untrained baseline
+Against the clock,model,B,31.0,39.0,110.0,False,Untrained baseline
+Against the clock,goal,B,31.0,39.0,110.0,False,Untrained baseline
+Against the clock,utility,C,33.0,34.0,95.0,True,Untrained baseline
+Against the clock,learning,B,31.0,39.0,110.0,False,Untrained baseline
+Against the clock,hierarchical,B,31.0,39.0,110.0,False,Untrained baseline
+Against the clock,contextual,C,33.0,34.0,95.0,True,Untrained baseline
+Against the clock,learning,C,34.0,34.0,95.0,True,3 trips per route
